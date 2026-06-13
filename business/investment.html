@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07080b">
+<meta name="robots" content="noindex,nofollow">
+<title>正在进入投资收益中心</title>
+<style>
+:root{
+  --bg:#07080b;
+  --panel:#141922;
+  --gold:#e4bd68;
+  --gold2:#f4dda0;
+  --text:#f7f2e7;
+  --muted:#9ca7b6;
+  --line:rgba(228,189,104,.25);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  color:var(--text);
+  font-family:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  background:
+    radial-gradient(circle at 82% 0,rgba(228,189,104,.16),transparent 32%),
+    radial-gradient(circle at 0 90%,rgba(75,128,186,.12),transparent 34%),
+    linear-gradient(150deg,#030509,#0e1219 60%,#05070a);
+}
+.card{
+  width:min(560px,100%);
+  padding:32px;
+  border:1px solid var(--line);
+  border-radius:26px;
+  background:linear-gradient(150deg,rgba(22,27,37,.96),rgba(8,11,17,.96));
+  box-shadow:0 30px 100px rgba(0,0,0,.48);
+  text-align:center;
+}
+.logo{
+  display:grid;
+  place-items:center;
+  width:64px;
+  height:64px;
+  margin:0 auto 20px;
+  border:1px solid rgba(228,189,104,.42);
+  border-radius:20px;
+  background:linear-gradient(145deg,rgba(228,189,104,.22),rgba(255,255,255,.03));
+  color:var(--gold2);
+  font-size:27px;
+  font-weight:950;
+}
+.kicker{
+  color:var(--gold);
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.18em;
+}
+h1{
+  margin:12px 0 10px;
+  font-size:clamp(30px,7vw,48px);
+  line-height:1.1;
+}
+p{
+  margin:0;
+  color:var(--muted);
+  line-height:1.75;
+}
+.loader{
+  position:relative;
+  height:6px;
+  margin:26px 0 18px;
+  overflow:hidden;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+}
+.loader:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  width:38%;
+  border-radius:inherit;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  animation:move 1.05s ease-in-out infinite;
+}
+@keyframes move{
+  0%{transform:translateX(-110%)}
+  100%{transform:translateX(360%)}
+}
+.target{
+  overflow-wrap:anywhere;
+  color:#d7c38f;
+  font-size:12px;
+}
+.actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:10px;
+  margin-top:20px;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:44px;
+  padding:11px 17px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:13px;
+  color:#eef2f6;
+  background:rgba(255,255,255,.04);
+  text-decoration:none;
+  font-weight:850;
+}
+.btn.primary{
+  border:0;
+  color:#07111a;
+  background:linear-gradient(135deg,#efd895,#a97930);
+}
+.small{
+  margin-top:18px;
+  color:#687381;
+  font-size:10px;
+  line-height:1.6;
+}
+@media(max-width:560px){
+  .card{padding:27px 20px;border-radius:22px}
+  .actions{flex-direction:column}
+  .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  .loader:before{animation:none;width:100%}
+}
+</style>
+
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head>
+<body>
+<main class="card">
+  <div class="logo">G</div>
+  <div class="kicker">INVESTMENT & RETURN CENTER</div>
+  <h1>正在进入投资收益中心</h1>
+  <p id="message">系统正在进入独立投资收益中心演示地址。</p>
+
+  <div class="loader" aria-hidden="true"></div>
+  <div id="targetText" class="target">正在识别地址…</div>
+
+  <div class="actions">
+    <a id="enterButton" class="btn primary" href="#">立即进入</a>
+    <a class="btn" href="index.html">返回业务说明中心</a>
+  </div>
+
+  <div class="small">
+    本页面只负责进入独立演示系统，不在 AxureShow 内承载真实账户或交易数据。
+  </div>
+</main>
+
+<script>
+(function(){
+  "use strict";
+
+  /*
+   * 最终规则：
+   * 当前主站域名：xy6888.cfd
+   * 自动目标域名：http://invest.xy6888.cfd/
+   *
+   * 当前主站域名：z99.bar
+   * 自动目标域名：http://invest.z99.bar/
+   */
+
+  var DEFAULT_TARGET = "http://invest.xy6888.cfd/";
+
+  function normalizeHost(host){
+    return String(host || "")
+      .toLowerCase()
+      .replace(/:\d+$/, "")
+      .replace(/^www\./, "");
+  }
+
+  function isIPv4(host){
+    return /^(\d{1,3}\.){3}\d{1,3}$/.test(host);
+  }
+
+  function getMainDomain(host){
+    host = normalizeHost(host);
+
+    if(!host || host === "localhost" || isIPv4(host)){
+      return "";
+    }
+
+    /*
+     * 如果页面误放在 invest 子域名，
+     * 直接去掉 invest.，避免生成 invest.invest.xxx。
+     */
+    host = host.replace(/^invest\./, "");
+
+    var parts = host.split(".").filter(Boolean);
+
+    /*
+     * 适配你现在使用的域名：
+     * xy6888.cfd
+     * z99.icu
+     * z99.bar
+     * z88.click
+     * vip88.cfd
+     */
+    return parts.length >= 2
+      ? parts.slice(-2).join(".")
+      : host;
+  }
+
+  function buildTarget(){
+    return DEFAULT_TARGET;
+  }
+
+    return "http://invest." + mainDomain + "/";
+  }
+
+  var target = buildTarget();
+  var targetText = document.getElementById("targetText");
+  var enterButton = document.getElementById("enterButton");
+  var message = document.getElementById("message");
+
+  targetText.textContent = target;
+  enterButton.href = target;
+
+  /*
+   * 使用 replace：
+   * 跳转后按返回键不会再次回到跳转页形成循环。
+   */
+  window.setTimeout(function(){
+    try{
+      window.location.replace(target);
+    }catch(error){
+      message.textContent = "自动跳转未完成，请点击“立即进入”。";
+    }
+  }, 700);
+})();
+</script>
+</body>
+</html>

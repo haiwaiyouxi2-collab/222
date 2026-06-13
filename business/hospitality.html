@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06101b"><title>地产、酒店与文旅运营</title><link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/sector-pages.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head><body class="sector-page" data-page="hospitality"><div class="sector-progress"></div><div class="sector-bg"></div><div class="sector-noise"></div>
+<header class="sector-topbar"><a class="sector-brand" href="group.html"><span class="sector-brand-mark">G</span><span class="sector-brand-copy"><strong>GLOBAL FUN GROUP</strong><small>CORE BUSINESS SECTORS</small></span></a><div class="sector-top-actions top-actions"><a class="sector-quick investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="sector-quick posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a><div class="sector-language language-box"><span>◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div></div></header>
+<main><section class="sector-hero sector-shell"><div><span class="sector-kicker">03 · PROPERTY · HOSPITALITY</span><h1 data-i18n>地产、酒店与文旅运营<em>以空间承载品牌，以运营连接会员，以体验沉淀长期价值。</em></h1><p data-i18n>围绕商业地产、度假酒店、文旅空间与会员生活场景，构建可体验、可运营、可连接品牌与用户的实体产业载体。项目定位强调空间品质、运营效率、会员权益和当地文化之间的协同。</p><div class="sector-tags"><span data-i18n>商业空间</span><span data-i18n>五星级酒店</span><span data-i18n>文旅目的地</span><span data-i18n>会员生活方式</span></div><div class="sector-cta-row"><a class="sector-cta primary" href="#portfolio"><span data-i18n>探索项目体系</span><b>↓</b></a><a class="sector-cta ice" href="#virtual-tours"><span data-i18n>查看官方 360° 体验</span><b>↗</b></a></div></div><div class="hero-stage"><img class="hero-image" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=82&amp;w=1800" alt="Luxury resort"><div class="hero-overlay"></div><div class="hero-stage-caption"><div><strong data-i18n>全球度假与生活场景</strong><span data-i18n>酒店、餐饮、会议、泳池、会员活动与目的地体验的综合运营演示。</span></div><b>03</b></div></div></section>
+<section class="sector-section sector-shell"><div class="metric-grid"><div class="metric"><strong data-counter="4">0</strong><span data-i18n>核心空间产品线</span></div><div class="metric"><strong data-counter="6">0</strong><span data-i18n>会员生活场景</span></div><div class="metric"><strong data-counter="5">0</strong><span data-i18n>官方虚拟参观入口</span></div><div class="metric"><strong data-counter="100" data-suffix="%">0</strong><span data-i18n>项目合作以合同与法规为准</span></div></div></section>
+<section id="portfolio" class="sector-section sector-shell"><div class="sector-section-head"><div><small>01 · SPACE PORTFOLIO</small><h2 data-i18n>从一栋建筑，到一套可持续运营的生活方式系统</h2></div><p data-i18n>以项目定位、空间设计、运营内容、品牌活动和会员权益为五个连接点，形成可复制的地产与文旅运营模型。</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n>商业地产与旗舰空间</h3><p data-i18n>面向城市核心区、滨水区域和度假目的地，规划品牌中心、会员会所、商业街区和复合体验空间。</p><ul><li data-i18n>商业动线与品牌组合</li><li data-i18n>活动、展览与内容发布</li><li data-i18n>长期租赁与运营协同</li></ul></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n>五星级酒店与度假村</h3><p data-i18n>围绕客房、餐饮、康养、泳池、会议与亲子场景，建立兼具目的地吸引力与会员服务能力的度假产品。</p><ul><li data-i18n>客房与套房体验</li><li data-i18n>餐饮、宴会和婚礼场景</li><li data-i18n>康养、运动与休闲空间</li></ul></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n>文化旅游与目的地内容</h3><p data-i18n>结合当地自然、文化和社区资源，设计节庆、音乐、艺术、夜游、研学与主题活动，提升停留时长与复购。</p><ul><li data-i18n>在地文化内容</li><li data-i18n>品牌联名与节庆活动</li><li data-i18n>数字内容与线下体验联动</li></ul></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>02 · IMMERSIVE GALLERY</small><h2 data-i18n>酒店生活方式场景演示</h2></div><p data-i18n>以下图片用于表达设计方向与空间氛围，不代表集团已拥有或运营图中项目。</p></div><div class="gallery"><div class="gallery-main"><img data-gallery-main src="https://images.unsplash.com/photo-1639425436592-be84ed01f384?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1800" alt="Hotel pool"><div class="gallery-copy"><h3 data-gallery-title data-i18n>度假酒店与水岸生活</h3><p data-gallery-desc data-i18n>以泳池、景观、餐饮和会员活动构成全天候度假体验。</p></div></div><div class="gallery-side"><button class="gallery-thumb active" data-gallery-src="https://images.unsplash.com/photo-1639425436592-be84ed01f384?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1800" data-gallery-title="度假酒店与水岸生活" data-gallery-desc="以泳池、景观、餐饮和会员活动构成全天候度假体验。"><img src="https://images.unsplash.com/photo-1639425436592-be84ed01f384?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=70&amp;w=800" alt="Pool"><span data-i18n>度假泳池</span></button><button class="gallery-thumb" data-gallery-src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1800" data-gallery-title="自然光客房与套房" data-gallery-desc="通过尺度、光线、材质和私密性塑造舒适的长期停留体验。"><img src="https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=70&amp;w=800" alt="Room"><span data-i18n>客房套房</span></button><button class="gallery-thumb" data-gallery-src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1800" data-gallery-title="目的地建筑与公共空间" data-gallery-desc="以建筑、景观和公共活动形成具有识别度的目的地名片。"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=70&amp;w=800" alt="Resort"><span data-i18n>目的地建筑</span></button></div></div></section>
+<section id="virtual-tours" class="sector-section sector-shell"><div class="sector-section-head"><div><small>03 · OFFICIAL VIRTUAL TOURS</small><h2 data-i18n>国际酒店官方 360°／虚拟参观</h2></div><p data-i18n>下列按钮跳转至酒店品牌官方页面，用于参考客房、公共空间、餐饮、宴会和度假设施的数字化展示方式。</p></div><div class="official-tour-grid"><article class="tour-card"><small>MARRIOTT · BANGKOK</small><h3>Four Points Bangkok Sukhumvit 22</h3><p data-i18n>官方页面提供航空视角、接待、餐饮、活动空间、客房、健身中心与屋顶泳池的 360° 参观。</p><a href="https://www.marriott.com/en-us/hotels/bkkfo-four-points-bangkok-sukhumvit-22/overview/" target="_blank" rel="noopener"><span data-i18n>打开官方 360° 体验</span><b>↗</b></a></article><article class="tour-card"><small>MARRIOTT · SURAWONGSE</small><h3>Bangkok Marriott Hotel The Surawongse</h3><p data-i18n>通过官方沉浸式虚拟参观了解酒店设计、设施和全景空间。</p><a href="https://www.marriott.com/en-us/hotels/bkkwo-bangkok-marriott-hotel-the-surawongse/overview/" target="_blank" rel="noopener"><span data-i18n>打开官方虚拟参观</span><b>↗</b></a></article><article class="tour-card"><small>RESORT · KHAO LAK</small><h3>Khao Lak Marriott Beach Resort &amp; Spa</h3><p data-i18n>官方 360° 页面覆盖客房、餐饮场所、休闲设施与泳池空间。</p><a href="https://www.marriott.com/en-us/hotels/hktmk-khao-lak-marriott-beach-resort-and-spa/overview/" target="_blank" rel="noopener"><span data-i18n>探索度假村 360°</span><b>↗</b></a></article><article class="tour-card"><small>MANDARIN ORIENTAL · BANGKOK</small><h3>Mandarin Oriental Bangkok · Mandarin Room</h3><p data-i18n>官方房型页面提供平面图与虚拟参观入口，可参考高端客房数字化展示。</p><a href="https://www.mandarinoriental.com/en/bangkok/chao-phraya-river/stay/mandarin-room" target="_blank" rel="noopener"><span data-i18n>打开官方房型虚拟参观</span><b>↗</b></a></article><article class="tour-card"><small>RENAISSANCE · BANGKOK</small><h3>Renaissance Bangkok Ratchaprasong</h3><p data-i18n>官方活动页面提供客房、餐饮和多功能活动空间的沉浸式 360° 体验。</p><a href="https://www.marriott.com/en-us/hotels/bkkbr-renaissance-bangkok-ratchaprasong-hotel/events/" target="_blank" rel="noopener"><span data-i18n>查看官方空间 360°</span><b>↗</b></a></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>04 · OPERATING MODEL</small><h2 data-i18n>项目协同与运营路径</h2></div><p data-i18n>在清晰权属、合同和经营边界基础上，将空间、品牌、内容、会员与渠道转化为长期运营能力。</p></div><div class="timeline"><article class="timeline-card"><small>PHASE 01</small><h3 data-i18n>项目筛选与定位</h3><p data-i18n>评估区位、客群、供给、文化资源、经营条件和合规边界。</p></article><article class="timeline-card"><small>PHASE 02</small><h3 data-i18n>产品设计与品牌导入</h3><p data-i18n>确定空间产品、服务标准、内容主题与会员权益。</p></article><article class="timeline-card"><small>PHASE 03</small><h3 data-i18n>开业运营与内容引流</h3><p data-i18n>连接传媒工具、会员体系、活动和合作渠道，持续制造到访理由。</p></article><article class="timeline-card"><small>PHASE 04</small><h3 data-i18n>数据复盘与长期增值</h3><p data-i18n>以入住、消费、活动、复购和渠道数据持续优化项目。</p></article></div><div class="disclaimer" style="margin-top:16px"><strong data-i18n>项目合作说明：</strong><span data-i18n> 页面为业务方向与设计演示。任何地产、酒店、文旅、会员权益和资产合作，均以实际权属证明、尽职调查、正式合同、经营许可及项目所在地法律法规为准。</span></div></section></main><section class="sector-other sector-shell"><div class="sector-other-head"><div><small>GLOBAL BUSINESS DIRECTORY</small><h2 data-i18n>其他产品与业务说明</h2></div><p data-i18n>选择其他说明页面，所有页面共用同一套语言系统、音乐播放器与电脑、手机响应式设计。</p></div><nav class="other-grid">
+<a class="other-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a>
+<a class="other-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a>
+<a class="other-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a>
+<a class="other-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a>
+<a class="other-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a>
+<a class="other-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a>
+<a class="other-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a>
+<a class="other-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a>
+<a class="other-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a>
+<a class="other-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a>
+<a class="other-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a>
+<a class="other-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a>
+<a class="other-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a>
+<a class="other-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav></section>
+<footer class="sector-footer sector-shell"><div class="sector-footer-line"></div><p data-i18n>酒店图片为设计氛围示意；外部虚拟参观链接属于对应酒店官方页面，具体内容以对方网站为准。</p><span>GLOBAL FUN GROUP · CORE BUSINESS SECTOR</span></footer><div id="translateToast" class="translate-toast"></div><script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/sector-pages.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body></html>

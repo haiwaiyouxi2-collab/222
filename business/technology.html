@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06101b"><title>技术开发与数字基础设施</title><link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/sector-pages.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head><body class="sector-page" data-page="technology"><div class="sector-progress"></div><div class="sector-bg"></div><div class="sector-noise"></div>
+<header class="sector-topbar"><a class="sector-brand" href="group.html"><span class="sector-brand-mark">G</span><span class="sector-brand-copy"><strong>GLOBAL FUN GROUP</strong><small>CORE BUSINESS SECTORS</small></span></a><div class="sector-top-actions top-actions"><a class="sector-quick investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="sector-quick posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a><div class="sector-language language-box"><span>◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div></div></header>
+<main><section class="sector-hero sector-shell"><div><span class="sector-kicker">04 · TECHNOLOGY · AI · DATA</span><h1 data-i18n>技术开发与数字基础设施<em>把分散业务连接成一套可扩展、可运营、可观察的数字系统。</em></h1><p data-i18n>建设支撑集团业务的技术中台，包括网站、APP、PWA、AI 内容引擎、数字人、数据系统、自动化运营工具、权限风控及跨业务连接能力。页面展示产品架构与交互方向，不虚构技术资质和性能数据。</p><div class="sector-tags"><span data-i18n>多端应用</span><span data-i18n>AI 内容引擎</span><span data-i18n>数据中台</span><span data-i18n>自动化运营</span></div><div class="sector-cta-row"><a class="sector-cta primary" href="#architecture"><span data-i18n>查看技术架构</span><b>↓</b></a><a class="sector-cta ice" href="../index.html" target="_blank" rel="noopener"><span data-i18n>进入传媒工具</span><b>↗</b></a></div></div><div class="tech-console" data-demo-root><div class="console-top"><div class="console-dots"><i></i><i></i><i></i></div><span class="console-status">SYSTEM ONLINE · DEMO</span></div><div class="console-body"><div class="console-menu"><span class="active" data-demo-tab="overview">OVERVIEW</span><span data-demo-tab="ai">AI ENGINE</span><span data-demo-tab="data">DATA HUB</span><span data-demo-tab="security">SECURITY</span></div><div class="console-board" data-demo-panel="overview"><div class="console-widget wide"><strong data-i18n>跨业务运行态势</strong><small>APPLICATION · CONTENT · MEMBER · COMMERCE</small><div class="barset"><i style="height:44%"></i><i style="height:72%"></i><i style="height:56%"></i><i style="height:87%"></i><i style="height:66%"></i></div></div><div class="console-widget"><strong>99.9%</strong><small data-i18n>演示可用性指标</small><div class="node-map"><i></i><i></i><i></i><i></i></div></div><div class="console-widget"><strong data-i18n>多端应用</strong><small>WEB · APP · PWA · EMBEDDED</small></div><div class="console-widget"><strong data-i18n>内容自动化</strong><small>AI MUSIC · DIGITAL HUMAN · DISTRIBUTION</small></div><div class="console-widget"><strong data-i18n>权限与风控</strong><small>IDENTITY · ACCESS · AUDIT</small></div></div><div class="console-board" data-demo-panel="ai" hidden><div class="console-widget wide"><strong data-i18n>AI 内容生产流水线</strong><small>BRIEF → SCRIPT → AUDIO → AVATAR → DISTRIBUTION</small><div class="barset"><i style="height:76%"></i><i style="height:48%"></i><i style="height:92%"></i><i style="height:65%"></i><i style="height:84%"></i></div></div><div class="console-widget"><strong data-i18n>音乐生成</strong><small data-i18n>旋律、编曲、母带与多版本管理</small></div><div class="console-widget"><strong data-i18n>数字人</strong><small data-i18n>角色、语音、口型与场景模板</small></div><div class="console-widget"><strong data-i18n>智能分发</strong><small data-i18n>多平台规格与发布时间协同</small></div></div><div class="console-board" data-demo-panel="data" hidden><div class="console-widget wide"><strong data-i18n>统一数据连接</strong><small>USER · CONTENT · CAMPAIGN · TRANSACTION · SERVICE</small><div class="node-map"><i></i><i></i><i></i><i></i></div></div><div class="console-widget"><strong data-i18n>指标中心</strong><small data-i18n>统一口径与业务看板</small></div><div class="console-widget"><strong data-i18n>事件总线</strong><small data-i18n>实时触发与自动化任务</small></div><div class="console-widget"><strong data-i18n>数据权限</strong><small data-i18n>分级访问与审计追踪</small></div></div><div class="console-board" data-demo-panel="security" hidden><div class="console-widget wide"><strong data-i18n>安全与风控中心</strong><small>IDENTITY · DEVICE · RULE · ALERT · AUDIT</small><div class="barset"><i style="height:55%"></i><i style="height:79%"></i><i style="height:44%"></i><i style="height:91%"></i><i style="height:68%"></i></div></div><div class="console-widget"><strong data-i18n>身份验证</strong><small data-i18n>账户、设备与会话控制</small></div><div class="console-widget"><strong data-i18n>规则引擎</strong><small data-i18n>异常行为与业务策略</small></div><div class="console-widget"><strong data-i18n>审计日志</strong><small data-i18n>关键操作留痕与追踪</small></div></div></div></div></section>
+<section class="sector-section sector-shell"><div class="metric-grid"><div class="metric"><strong data-counter="4">0</strong><span data-i18n>终端形态演示</span></div><div class="metric"><strong data-counter="6">0</strong><span data-i18n>业务能力模块</span></div><div class="metric"><strong data-counter="5">0</strong><span data-i18n>AI 内容生产环节</span></div><div class="metric"><strong data-counter="100" data-suffix="%">0</strong><span data-i18n>模块化连接设计</span></div></div></section>
+<section id="architecture" class="sector-section sector-shell"><div class="sector-section-head"><div><small>01 · DIGITAL FOUNDATION</small><h2 data-i18n>集团技术中台的六层能力</h2></div><p data-i18n>从用户触点到底层数据与安全，形成统一标准，同时允许每个业务板块保持独立产品体验。</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n>体验与终端层</h3><p data-i18n>网站、移动 Web、PWA、APP、嵌入式页面与多语言界面协同。</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n>业务应用层</h3><p data-i18n>会员、内容、活动、商城、酒店、支付连接、客服和合作伙伴工具。</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n>AI 内容层</h3><p data-i18n>音乐、脚本、数字人、素材模板、批量生产和多平台适配。</p></article><article class="feature-card"><span class="feature-number">04</span><h3 data-i18n>自动化运营层</h3><p data-i18n>任务调度、消息触达、活动编排、内容分发与异常提醒。</p></article><article class="feature-card"><span class="feature-number">05</span><h3 data-i18n>数据与接口层</h3><p data-i18n>统一指标、事件连接、API、数据权限和跨业务数据流。</p></article><article class="feature-card"><span class="feature-number">06</span><h3 data-i18n>安全与治理层</h3><p data-i18n>身份、设备、权限、规则、日志、风控和运营审计。</p></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>02 · AI CONTENT PIPELINE</small><h2 data-i18n>AI 音乐、数字人与内容量产工作流</h2></div><p data-i18n>将创意、素材、生产、审核和分发连接成可复用流程，既提高效率，也保留人工审核与品牌控制。</p></div><div class="workflow"><article class="workflow-step"><b>STEP 01</b><h3 data-i18n>创意简报</h3><p data-i18n>明确目标受众、平台、内容形式和品牌规则。</p></article><article class="workflow-step"><b>STEP 02</b><h3 data-i18n>脚本与音乐</h3><p data-i18n>生成脚本、歌词、旋律、节奏与多个内容版本。</p></article><article class="workflow-step"><b>STEP 03</b><h3 data-i18n>数字人合成</h3><p data-i18n>匹配角色、语音、口型、动作和场景模板。</p></article><article class="workflow-step"><b>STEP 04</b><h3 data-i18n>质量与合规审核</h3><p data-i18n>人工复核版权、品牌、平台规则与地区合规要求。</p></article><article class="workflow-step"><b>STEP 05</b><h3 data-i18n>多平台分发</h3><p data-i18n>生成不同尺寸、字幕、封面和发布时间计划。</p></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>03 · PRODUCT MATRIX</small><h2 data-i18n>面向集团和合作伙伴的数字产品矩阵</h2></div><p data-i18n>以可复用组件降低重复开发成本，让新业务能够更快建立规范化数字体验。</p></div><div class="two-col"><div class="glass-panel"><h3 data-i18n>平台与应用开发</h3><div class="three-col"><article class="feature-card"><span class="feature-number">WEB</span><h3 data-i18n>官方网站与业务门户</h3><p data-i18n>品牌官网、产品中心、活动落地页和会员服务入口。</p></article><article class="feature-card"><span class="feature-number">APP</span><h3 data-i18n>移动应用与 PWA</h3><p data-i18n>统一账户、推送、离线缓存和多设备体验。</p></article><article class="feature-card"><span class="feature-number">API</span><h3 data-i18n>合作伙伴连接</h3><p data-i18n>通过标准接口连接内容、商品、服务、支付与数据。</p></article></div></div><div class="glass-panel"><h3 data-i18n>运营与管理系统</h3><div class="three-col"><article class="feature-card"><span class="feature-number">OPS</span><h3 data-i18n>自动化运营</h3><p data-i18n>任务、活动、消息、分发与服务流程编排。</p></article><article class="feature-card"><span class="feature-number">DATA</span><h3 data-i18n>数据看板</h3><p data-i18n>用户、内容、活动、商品和服务指标统一观察。</p></article><article class="feature-card"><span class="feature-number">RISK</span><h3 data-i18n>权限与风控</h3><p data-i18n>账户、设备、访问、异常规则与操作审计。</p></article></div></div></div></section>
+<section class="sector-section sector-shell"><div class="disclaimer"><strong data-i18n>技术说明：</strong><span data-i18n> 页面为集团技术能力方向与产品交互演示，不代表所有模块已完成商业部署，也不构成对性能、客户数量、技术资质或服务可用性的承诺。具体项目以需求分析、技术评估、合同和实际交付为准。</span></div></section></main><section class="sector-other sector-shell"><div class="sector-other-head"><div><small>GLOBAL BUSINESS DIRECTORY</small><h2 data-i18n>其他产品与业务说明</h2></div><p data-i18n>选择其他说明页面，所有页面共用同一套语言系统、音乐播放器与电脑、手机响应式设计。</p></div><nav class="other-grid">
+<a class="other-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a>
+<a class="other-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a>
+<a class="other-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a>
+<a class="other-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a>
+<a class="other-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a>
+<a class="other-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a>
+<a class="other-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a>
+<a class="other-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a>
+<a class="other-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a>
+<a class="other-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a>
+<a class="other-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a>
+<a class="other-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a>
+<a class="other-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a>
+<a class="other-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav></section>
+<footer class="sector-footer sector-shell"><div class="sector-footer-line"></div><p data-i18n>技术演示中的数据、状态和性能指标均为界面示意，正式项目以技术评估和交付文件为准。</p><span>GLOBAL FUN GROUP · CORE BUSINESS SECTOR</span></footer><div id="translateToast" class="translate-toast"></div><script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/sector-pages.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body></html>

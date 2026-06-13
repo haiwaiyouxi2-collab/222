@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b15">
+<title>全球音乐数字人IP官方合作体系</title>
+<meta name="description" content="全球音乐数字人IP官方合作、正版授权、8K数字人内容、品牌代言及年度合作方案。">
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13">
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13">
+<style>
+:root{
+  --bg:#050b15;
+  --bg2:#081426;
+  --panel:rgba(13,28,49,.82);
+  --panel2:rgba(8,19,34,.92);
+  --line:rgba(255,255,255,.10);
+  --line-gold:rgba(238,205,132,.34);
+  --text:#f8f4ea;
+  --muted:#9cafc4;
+  --gold:#eed08a;
+  --gold2:#b98636;
+  --ice:#77d8ff;
+  --violet:#bda3ff;
+  --green:#76e0b0;
+  --danger:#ffae86;
+  --shell:min(1180px,calc(100% - 34px));
+  --shadow:0 30px 90px rgba(0,0,0,.42);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{
+  margin:0;min-height:100vh;color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;
+  background:
+    radial-gradient(900px 620px at 86% -10%,rgba(238,208,138,.14),transparent 62%),
+    radial-gradient(760px 520px at -10% 18%,rgba(119,216,255,.10),transparent 60%),
+    linear-gradient(180deg,#050b15 0%,#081426 48%,#050b15 100%);
+  overflow-x:hidden;padding-bottom:110px;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:48px 48px;
+  mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.72) 60%,transparent 100%);
+}
+body:after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.15;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.shell{width:var(--shell);margin:auto}
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:1000;background:linear-gradient(90deg,var(--ice),var(--gold));box-shadow:0 0 18px rgba(119,216,255,.55)}
+.topbar{
+  position:sticky;top:10px;z-index:80;width:var(--shell);margin:10px auto 0;
+  min-height:62px;padding:9px 12px 9px 14px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  border:1px solid var(--line);border-top-color:var(--line-gold);border-radius:18px;
+  background:rgba(5,13,24,.78);backdrop-filter:blur(22px);box-shadow:0 16px 46px rgba(0,0,0,.22)
+}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.brand-mark{width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;color:#07111d;font-weight:950;background:linear-gradient(145deg,#fff1ba,#c38e38);box-shadow:0 12px 32px rgba(195,142,56,.25)}
+.brand-copy{min-width:0}
+.brand-copy strong{display:block;font-size:12px;letter-spacing:.12em;color:#fff6d8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-copy small{display:block;margin-top:3px;color:#7288a1;font-size:9px;letter-spacing:.16em}
+.top-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.language-box{display:flex;align-items:center;gap:7px;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.035)}
+.language-select{max-width:130px;border:0;outline:0;color:#eef6ff;background:transparent;font-weight:800;font-size:12px;cursor:pointer}
+.language-select option{background:#0a1728;color:#fff}
+.hero{position:relative;min-height:720px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(360px,.9fr);align-items:center;gap:70px;padding:92px 0 66px}
+.hero-copy{position:relative;z-index:3}
+.kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.kicker:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,var(--gold),transparent)}
+.hero h1{margin:22px 0 17px;font-size:clamp(43px,6.2vw,80px);line-height:1.05;letter-spacing:-.055em}
+.hero h1 span{display:block;background:linear-gradient(180deg,#fffaf0 0%,#eed08a 68%,#b98636 100%);-webkit-background-clip:text;color:transparent}
+.hero-lead{max-width:760px;margin:0;color:#cad5e2;font-size:clamp(16px,1.8vw,21px);line-height:1.85}
+.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}
+.hero-tags span{padding:8px 12px;border:1px solid rgba(255,255,255,.09);border-radius:999px;background:rgba(255,255,255,.035);color:#b9c8d8;font-size:12px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:12px 18px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);color:#eef4fb;font-weight:900;transition:.22s}
+.btn:hover{transform:translateY(-2px);border-color:rgba(238,208,138,.42)}
+.btn.primary{border:0;color:#07111d;background:linear-gradient(135deg,#fff0ae,#bd8531);box-shadow:0 18px 52px rgba(189,133,49,.22)}
+.hero-visual{position:relative;min-height:530px;display:grid;place-items:center}
+.hero-orbit{position:absolute;inset:3%;border:1px solid rgba(238,208,138,.18);border-radius:50%;animation:spin 28s linear infinite}
+.hero-orbit.o2{inset:18%;border-color:rgba(119,216,255,.19);animation-duration:20s;animation-direction:reverse}
+.hero-orbit.o3{inset:31%;border-style:dashed;border-color:rgba(189,163,255,.18);animation-duration:15s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{
+  position:relative;width:230px;height:230px;border-radius:50%;display:grid;place-items:center;text-align:center;
+  border:1px solid rgba(255,255,255,.16);
+  background:radial-gradient(circle at 33% 25%,rgba(255,255,255,.20),transparent 27%),linear-gradient(145deg,rgba(238,208,138,.20),rgba(6,17,30,.96));
+  box-shadow:inset 0 0 54px rgba(238,208,138,.10),0 38px 100px rgba(0,0,0,.48)
+}
+.core strong{display:block;font-size:70px;line-height:1;color:var(--gold);font-weight:300}
+.core span{display:block;margin-top:10px;color:#91a7bd;font-size:10px;letter-spacing:.18em}
+.satellite{position:absolute;min-width:130px;padding:14px 16px;border:1px solid var(--line);border-top-color:rgba(238,208,138,.34);border-radius:16px;background:rgba(6,18,33,.82);backdrop-filter:blur(14px);box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.satellite b{display:block;color:#fff0bf;font-size:22px}.satellite span{display:block;margin-top:5px;color:#8196ad;font-size:10px;letter-spacing:.08em}
+.s1{top:11%;left:0}.s2{top:17%;right:0}.s3{bottom:13%;left:2%}.s4{bottom:7%;right:1%}
+.section{padding:82px 0}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin-bottom:30px}
+.section-head small{display:block;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.section-head h2{margin:9px 0 0;font-size:clamp(32px,4.6vw,58px);line-height:1.12;letter-spacing:-.04em}
+.section-head p{max-width:580px;margin:0;color:var(--muted);line-height:1.8}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:-15px;padding-bottom:20px}
+.metric{padding:21px;border:1px solid var(--line);border-top-color:rgba(119,216,255,.22);border-radius:18px;background:rgba(255,255,255,.028)}
+.metric strong{display:block;color:var(--gold);font-size:29px}.metric span{display:block;margin-top:7px;color:#8094aa;font-size:11px;letter-spacing:.08em}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.plan-card{position:relative;overflow:hidden;min-height:420px;padding:25px;border:1px solid var(--line);border-top-color:rgba(238,208,138,.25);border-radius:24px;background:linear-gradient(155deg,rgba(16,36,61,.84),rgba(5,16,29,.93));box-shadow:0 22px 66px rgba(0,0,0,.23);transition:.25s}
+.plan-card:hover{transform:translateY(-5px);border-color:rgba(238,208,138,.43);box-shadow:0 30px 85px rgba(0,0,0,.34)}
+.plan-card:before{content:"";position:absolute;right:-80px;top:-80px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(238,208,138,.15),transparent 68%)}
+.plan-card.trial{border-color:rgba(118,224,176,.40);background:linear-gradient(155deg,rgba(18,70,63,.50),rgba(5,16,29,.95))}
+.plan-card.strategic{border-color:rgba(119,216,255,.40);background:linear-gradient(155deg,rgba(23,73,115,.58),rgba(5,16,29,.95))}
+.plan-card.national{border-color:rgba(189,163,255,.42);background:linear-gradient(155deg,rgba(65,45,107,.55),rgba(5,16,29,.95))}
+.plan-card.global{border-color:rgba(238,208,138,.62);background:linear-gradient(155deg,rgba(105,72,23,.48),rgba(5,16,29,.95));box-shadow:0 28px 92px rgba(185,134,44,.16)}
+.plan-badge{display:inline-flex;padding:6px 9px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(255,255,255,.05);color:#aebed0;font-size:10px;font-weight:900;letter-spacing:.11em}
+.plan-card.trial .plan-badge{color:#aef3d0;border-color:rgba(118,224,176,.28)}
+.plan-card.global .plan-badge{color:#ffe5a5;border-color:rgba(238,208,138,.34)}
+.plan-card h3{margin:18px 0 6px;font-size:23px;line-height:1.3}
+.price{margin:16px 0 4px;color:var(--gold);font-size:43px;font-weight:950;line-height:1}
+.price small{font-size:13px;color:#8fa1b5;font-weight:700}
+.unit{color:#8397ac;font-size:12px}
+.plan-facts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:20px 0}
+.fact{padding:12px;border:1px solid rgba(255,255,255,.075);border-radius:14px;background:rgba(255,255,255,.028)}
+.fact span{display:block;color:#73889f;font-size:10px}.fact b{display:block;margin-top:5px;color:#eff5fb;font-size:14px}
+.share{margin:15px 0;padding:13px 14px;border:1px solid rgba(238,208,138,.23);border-radius:14px;background:rgba(238,208,138,.065);color:#e9d6aa;font-weight:850;font-size:13px}
+.share.none{border-color:rgba(255,255,255,.08);background:rgba(255,255,255,.028);color:#7f92a8}
+.plan-rights{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.plan-rights li{position:relative;padding-left:18px;color:#bbc9d7;font-size:13px;line-height:1.65}
+.plan-rights li:before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900}
+.notice{margin-top:21px;padding:18px 20px;border:1px solid rgba(238,208,138,.24);border-radius:18px;background:linear-gradient(135deg,rgba(238,208,138,.075),rgba(119,216,255,.035));color:#d5dfeb;line-height:1.75}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:22px;background:rgba(4,13,24,.68);box-shadow:var(--shadow)}
+table{width:100%;min-width:760px;border-collapse:collapse}th,td{padding:17px 16px;text-align:left;border-bottom:1px solid rgba(255,255,255,.065);line-height:1.55}th{background:#10243a;color:var(--gold);font-size:12px}td{color:#c2cfdb;font-size:14px}tr:last-child td{border-bottom:0}tr:hover td{background:rgba(119,216,255,.025)}
+.share-pill{display:inline-flex;min-width:68px;justify-content:center;padding:7px 10px;border-radius:999px;background:linear-gradient(135deg,#fff0ad,#b98231);color:#07111d;font-weight:950}
+.rule-grid,.advantage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.rule,.advantage{padding:21px;border:1px solid var(--line);border-top-color:rgba(119,216,255,.19);border-radius:19px;background:rgba(255,255,255,.028)}
+.rule-index,.advantage-icon{display:grid;place-items:center;width:38px;height:38px;margin-bottom:15px;border-radius:12px;background:linear-gradient(145deg,rgba(238,208,138,.24),rgba(119,216,255,.08));color:var(--gold);font-weight:950}
+.rule h3,.advantage h3{margin:0 0 8px;font-size:18px}.rule p,.advantage p{margin:0;color:#9fb0c1;line-height:1.72;font-size:13px}
+.cta{padding:82px 0;text-align:center}
+.cta-box{position:relative;overflow:hidden;padding:56px 28px;border:1px solid var(--line-gold);border-radius:30px;background:radial-gradient(600px 260px at 50% 0%,rgba(238,208,138,.16),transparent 68%),linear-gradient(155deg,rgba(18,39,65,.88),rgba(5,15,27,.96));box-shadow:var(--shadow)}
+.cta-box h2{margin:0;font-size:clamp(35px,5.8vw,68px);letter-spacing:-.05em}.cta-box p{max-width:780px;margin:16px auto 25px;color:#b3c2d1;line-height:1.8}.cta-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.legal{margin-top:22px;color:#788ba0;font-size:12px;line-height:1.75}
+.footer{padding:24px 0 38px;color:#6f849a;font-size:11px;letter-spacing:.06em}.footer-line{height:1px;margin-bottom:20px;background:linear-gradient(90deg,transparent,rgba(238,208,138,.30),transparent)}
+.translate-toast{position:fixed;right:18px;bottom:18px;z-index:1000000;display:none;max-width:min(360px,calc(100% - 36px));padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(3,15,26,.94);color:#d8e2ec;font-size:13px}.translate-toast.show{display:block}.translate-toast.error{border-color:rgba(255,153,95,.45);color:#ffd0ad}.spinner{display:inline-block;width:13px;height:13px;margin-right:8px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@media(max-width:1000px){
+  .hero{grid-template-columns:1fr;gap:35px;min-height:auto;text-align:center;padding-top:70px}.hero-visual{min-height:440px;order:-1}.hero-tags,.hero-actions{justify-content:center}.kicker{justify-content:center}.section-head{align-items:flex-start;flex-direction:column}.plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics,.rule-grid,.advantage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.s1{left:6%}.s2{right:6%}.s3{left:9%}.s4{right:9%}
+}
+@media(max-width:640px){
+  :root{--shell:calc(100% - 20px)}
+  body{padding-bottom:150px}
+  .topbar{top:6px;width:calc(100% - 12px);min-height:58px;padding:8px 9px;border-radius:15px}.brand-mark{width:36px;height:36px;flex-basis:36px}.brand-copy strong{font-size:10px}.brand-copy small{display:none}.top-actions{gap:5px}.language-box{height:34px;padding:0 8px}.language-select{max-width:102px;font-size:11px}
+  .hero{padding:52px 0 38px}.hero h1{font-size:42px}.hero-lead{font-size:15px;line-height:1.72}.hero-visual{min-height:355px}.core{width:160px;height:160px}.core strong{font-size:52px}.satellite{min-width:104px;padding:10px 11px}.satellite b{font-size:17px}.satellite span{font-size:8px}.s1{top:8%;left:0}.s2{top:12%;right:0}.s3{bottom:7%;left:0}.s4{bottom:3%;right:0}
+  .section{padding:62px 0}.section-head h2{font-size:34px}.section-head p{font-size:14px}.metrics,.plan-grid,.rule-grid,.advantage-grid{grid-template-columns:1fr}.plan-card{min-height:auto;padding:21px}.price{font-size:38px}.plan-facts{grid-template-columns:1fr 1fr}.cta{padding:58px 0}.cta-box{padding:38px 17px;border-radius:23px}.cta-actions .btn{width:88%;max-width:360px}
+}
+@media(orientation:landscape) and (max-height:620px) and (max-width:980px){.topbar{position:relative}.hero{grid-template-columns:1.2fr .8fr;text-align:left;padding:30px 0;gap:20px}.hero-visual{order:initial;min-height:310px}.core{width:145px;height:145px}.core strong{font-size:46px}.kicker,.hero-tags,.hero-actions{justify-content:flex-start}.satellite{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.hero-orbit{animation:none!important}.plan-card,.btn{transition:none!important}}
+html[dir="rtl"] body{text-align:right}html[dir="rtl"] th,html[dir="rtl"] td{text-align:right}html[dir="rtl"] .plan-rights li{padding-left:0;padding-right:18px}html[dir="rtl"] .plan-rights li:before{left:auto;right:0}
+</style>
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head>
+<body data-page="official-ip-cooperation">
+<div class="progress" id="pageProgress"></div>
+<header class="topbar">
+  <a class="brand" href="group.html">
+    <span class="brand-mark">G</span>
+    <span class="brand-copy"><strong>GLOBAL MUSIC IP</strong><small>OFFICIAL COOPERATION SYSTEM</small></span>
+  </a>
+  <div class="top-actions"><a class="quick-link investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="quick-link posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a>
+    <div class="language-box"><span>◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div>
+  </div>
+</header>
+<main>
+<section class="hero shell">
+  <div class="hero-copy">
+    <span class="kicker">OFFICIAL IP · DIGITAL HUMAN · GLOBAL PARTNERSHIP</span>
+    <h1 data-i18n>全球音乐数字人IP<span data-i18n>官方合作体系</span></h1>
+    <p class="hero-lead" data-i18n>官方合作・全域赋能・共赢增长。本体系为集团文娱板块官方开放合作方案，依托自有原创音乐 IP、8K 电影级数字人内容矩阵，为全球合作伙伴提供正规 IP 授权、内容生产、流量赋能与品牌代言全链路商业合作。</p>
+    <div class="hero-tags"><span data-i18n>年度官方授权</span><span data-i18n>8K 电影级数字人</span><span data-i18n>正版音乐商用</span><span data-i18n>品牌代言分成</span></div>
+    <div class="hero-actions"><a class="btn primary" href="#plans"><span data-i18n>查看官方合作报价</span><b>↓</b></a><a class="btn" href="#endorsement"><span data-i18n>查看代言分成体系</span><b>→</b></a></div>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="hero-orbit"></div><div class="hero-orbit o2"></div><div class="hero-orbit o3"></div>
+    <div class="core"><div><strong>IP</strong><span>MUSIC · HUMAN · CONTENT</span></div></div>
+    <div class="satellite s1"><b>7</b><span data-i18n>官方合作档位</span></div>
+    <div class="satellite s2"><b>200K</b><span data-i18n>年度最高内容额度</span></div>
+    <div class="satellite s3"><b>8K</b><span data-i18n>电影级数字人内容</span></div>
+    <div class="satellite s4"><b>50%</b><span data-i18n>最高代言合作分成</span></div>
+  </div>
+</section>
+<section class="shell"><div class="metrics"><div class="metric"><strong>¥1,980</strong><span data-i18n>体验试用档</span></div><div class="metric"><strong>14</strong><span data-i18n>体验内容一次性发放</span></div><div class="metric"><strong>¥25</strong><span data-i18n>顶级合作最低单条成本</span></div><div class="metric"><strong>50%</strong><span data-i18n>最高品牌代言分成</span></div></div></section>
+<section id="plans" class="section shell">
+  <div class="section-head"><div><small>01 · OFFICIAL COOPERATION TIERS</small><h2 data-i18n>官方合作阶梯体系</h2></div><p data-i18n>年度合作内容按约定计划分发；体验试用档为一次性发放。年度总额度、月度排期、授权范围与交付标准以正式合同及素材授权清单为准。</p></div>
+  <div class="plan-grid">
+    <article class="plan-card trial"><span class="plan-badge" data-i18n>NEW · 体验入口</span><h3 data-i18n>体验试用档</h3><div class="price">¥1,980</div><div class="unit" data-i18n>一次性体验合作</div><div class="plan-facts"><div class="fact"><span data-i18n>内容额度</span><b data-i18n>14 条</b></div><div class="fact"><span data-i18n>发放方式</span><b data-i18n>一次性发放</b></div><div class="fact"><span data-i18n>官方合作单价</span><b data-i18n>¥141 / 条</b></div><div class="fact"><span data-i18n>代言权限</span><b data-i18n>无代言权限</b></div></div><div class="share none" data-i18n>适合首次验证内容品质与投放效果</div><ul class="plan-rights"><li data-i18n>正版 IP 授权</li><li data-i18n>全平台商用权限</li><li data-i18n>体验视频品质效果</li></ul></article>
+    <article class="plan-card"><span class="plan-badge" data-i18n>年度官方授权</span><h3 data-i18n>入门合作授权</h3><div class="price">¥10,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥45 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>222 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>18 条 / 月</b></div></div><div class="share none" data-i18n>无品牌代言对接权限</div><ul class="plan-rights"><li data-i18n>正版 IP 授权</li><li data-i18n>全平台内容商用权限</li></ul></article>
+    <article class="plan-card"><span class="plan-badge" data-i18n>年度官方授权</span><h3 data-i18n>进阶合作授权</h3><div class="price">¥30,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥40 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>750 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>62 条 / 月</b></div></div><div class="share none" data-i18n>无品牌代言对接权限</div><ul class="plan-rights"><li data-i18n>优先内容排期</li><li data-i18n>专属素材模板</li></ul></article>
+    <article class="plan-card"><span class="plan-badge" data-i18n>年度官方授权</span><h3 data-i18n>高级合作授权</h3><div class="price">¥100,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥36 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>2,778 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>231 条 / 月</b></div></div><div class="share none" data-i18n>无品牌代言对接权限</div><ul class="plan-rights"><li data-i18n>专属运营对接</li><li data-i18n>定制内容服务</li></ul></article>
+    <article class="plan-card strategic"><span class="plan-badge" data-i18n>品牌代言解锁</span><h3 data-i18n>战略级合作伙伴</h3><div class="price">¥500,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥32 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>15,625 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>1,302 条 / 月</b></div></div><div class="share" data-i18n>做成代言：合作伙伴分成 30%</div><ul class="plan-rights"><li data-i18n>官方品牌代言对接权限</li><li data-i18n>区域独家授权（以合同为准）</li><li data-i18n>官方流量扶持</li></ul></article>
+    <article class="plan-card national"><span class="plan-badge" data-i18n>全国独家合作</span><h3 data-i18n>全国独家合作伙伴</h3><div class="price">¥2,000,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥30 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>66,667 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>5,555 条 / 月</b></div></div><div class="share" data-i18n>做成代言：合作伙伴分成 40%</div><ul class="plan-rights"><li data-i18n>全国独家授权（以合同为准）</li><li data-i18n>优先代言排期</li><li data-i18n>官方招商支持</li></ul></article>
+    <article class="plan-card global"><span class="plan-badge" data-i18n>GLOBAL TOP PARTNER</span><h3 data-i18n>全球顶级战略伙伴</h3><div class="price">¥5,000,000 <small data-i18n>/ 年</small></div><div class="unit" data-i18n>官方合作单价 ¥25 / 条</div><div class="plan-facts"><div class="fact"><span data-i18n>年度内容额度</span><b data-i18n>200,000 条</b></div><div class="fact"><span data-i18n>月度内容分发</span><b data-i18n>16,666 条 / 月</b></div></div><div class="share" data-i18n>做成代言：合作伙伴分成 50%</div><ul class="plan-rights"><li data-i18n>全球合作权限（以合同为准）</li><li data-i18n>顶级代言优先对接</li><li data-i18n>集团资源全链路赋能</li></ul></article>
+  </div>
+  <div class="notice" data-i18n>说明：月度内容分发为标准排期参考，年度总额度以正式合作协议为准；不同平台的商业使用规则、音乐授权范围、地区排他性、品牌代言项目及交付验收标准，以双方签署的合同和授权文件为准。</div>
+</section>
+<section id="endorsement" class="section shell">
+  <div class="section-head"><div><small>02 · BRAND ENDORSEMENT</small><h2 data-i18n>品牌代言合作权益说明</h2></div><p data-i18n>集团开放符合审核要求的品牌代言、商业商演与广告植入合作。项目是否承接、合作范围、结算口径与分成方式，以具体项目合同为准。</p></div>
+  <div class="table-wrap"><table><thead><tr><th data-i18n>合作等级</th><th data-i18n>做成代言你拿多少</th><th data-i18n>权益说明</th></tr></thead><tbody><tr><td data-i18n>战略级合作伙伴</td><td><span class="share-pill">30%</span></td><td data-i18n>对接全品类中小品牌代言、短视频商业合作</td></tr><tr><td data-i18n>全国独家合作伙伴</td><td><span class="share-pill">40%</span></td><td data-i18n>对接中高端品牌年度代言、直播商业合作</td></tr><tr><td data-i18n>全球顶级战略伙伴</td><td><span class="share-pill">50%</span></td><td data-i18n>对接头部品牌全案代言、影视广告植入与大型商业合作</td></tr></tbody></table></div>
+  <div class="notice" data-i18n>合作分成属于本官方合作体系的商业政策，不代表任何项目一定成交。实际代言机会、品牌审核、项目报价、税费、执行成本、回款节点与可分配收益，以具体品牌项目合同及结算单为准。</div>
+</section>
+<section class="section shell">
+  <div class="section-head"><div><small>03 · UPGRADE RULES</small><h2 data-i18n>合作升级规则</h2></div><p data-i18n>合作期内可根据业务规模升级更高等级，并按新等级重新确认授权、内容排期和合作周期。</p></div>
+  <div class="rule-grid"><article class="rule"><span class="rule-index">01</span><h3 data-i18n>等级升级</h3><p data-i18n>合作期内可申请升级更高合作等级，审核生效后享受新等级单价、分成及权益。</p></article><article class="rule"><span class="rule-index">02</span><h3 data-i18n>有效期重算</h3><p data-i18n>升级完成后，合作有效期按照新等级重新计算 12 个月官方授权。</p></article><article class="rule"><span class="rule-index">03</span><h3 data-i18n>内容额度</h3><p data-i18n>升级后按照新等级月度及年度额度执行，已使用额度不追溯补发。</p></article><article class="rule"><span class="rule-index">04</span><h3 data-i18n>合同优先</h3><p data-i18n>涉及区域独家、全球合作、品牌代言和专项内容时，以补充协议及授权文件为准。</p></article></div>
+</section>
+<section class="section shell">
+  <div class="section-head"><div><small>04 · OFFICIAL ADVANTAGES</small><h2 data-i18n>官方合作核心优势</h2></div><p data-i18n>以原创音乐 IP、数字人内容生产和商业授权体系为核心，为合作伙伴提供可持续的内容与品牌合作能力。</p></div>
+  <div class="advantage-grid"><article class="advantage"><span class="advantage-icon">IP</span><h3 data-i18n>正规 IP 授权</h3><p data-i18n>在授权范围和有效期内使用集团原创音乐及数字人内容，具体平台规则与授权清单以合同为准。</p></article><article class="advantage"><span class="advantage-icon">8K</span><h3 data-i18n>电影级内容品质</h3><p data-i18n>以电影化镜头、奢侈品广告级视觉和数字人内容矩阵，提高品牌展示与内容辨识度。</p></article><article class="advantage"><span class="advantage-icon">360°</span><h3 data-i18n>全链路赋能</h3><p data-i18n>覆盖内容生产、授权管理、运营对接、流量协同与品牌代言项目对接。</p></article><article class="advantage"><span class="advantage-icon">∞</span><h3 data-i18n>长期增值合作</h3><p data-i18n>随着 IP 内容、渠道和品牌合作持续建设，合作权益可按协议升级和扩展。</p></article></div>
+</section>
+<section class="cta shell"><div class="cta-box"><small class="kicker">GLOBAL MUSIC IP PARTNERSHIP</small><h2 data-i18n>从体验试用，到全球战略合作</h2><p data-i18n>选择与当前业务规模匹配的合作档位，先验证内容品质与市场反馈，再逐步升级内容额度、授权范围和品牌代言合作权限。</p><div class="cta-actions"><a class="btn primary" href="https://xy6888.cfd/mobile/service"><span data-i18n>联系官方合作顾问</span><b>→</b></a><a class="btn" href="../index.html" target="_blank" rel="noopener"><span data-i18n>查看传媒工具</span><b>↗</b></a><a class="btn" href="group.html"><span data-i18n>返回集团官网</span><b>⌂</b></a></div><div class="legal" data-i18n>本页面为官方合作方案展示。具体合作资格、授权内容、交付数量、素材规范、地区范围、排他性、品牌代言项目、收益分配及退款终止条款，以双方最终签署的正式合同为准。</div></div></section>
+<section class="other shell"><div class="other-head"><div><small>GLOBAL BUSINESS DIRECTORY</small><h2 data-i18n>其他产品与业务说明</h2></div><p data-i18n>选择其他说明页面，所有页面共用同一套语言系统、网易云项目音乐与电脑、手机响应式设计。</p></div><nav class="other-grid"><a class="other-link featured-media" href="../index.html" target="_blank" rel="noopener"><span data-i18n>传媒工具</span><b>↗</b></a><a class="other-link featured-group" href="group.html"><span data-i18n>集团官网</span><b>◆</b></a><a class="other-link featured-center" href="index.html"><span data-i18n>产品与业务说明中心</span><b>⌂</b></a><a class="other-link current" href="cooperation.html"><span data-i18n>音乐数字人IP官方合作</span><b>→</b></a><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a><a class="other-link" href="hospitality.html"><span data-i18n>地产、酒店与文旅</span><b>→</b></a><a class="other-link" href="technology.html"><span data-i18n>技术开发与数字基础设施</span><b>→</b></a><a class="other-link" href="fintech.html"><span data-i18n>金融科技与资产协同</span><b>→</b></a><a class="other-link" href="commerce.html"><span data-i18n>综合商城与全球供应链</span><b>→</b></a><a class="other-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a><a class="other-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a><a class="other-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a><a class="other-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a><a class="other-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a><a class="other-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a><a class="other-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a><a class="other-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a><a class="other-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a><a class="other-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a><a class="other-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a><a class="other-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a><a class="other-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a><a class="other-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a></nav></section></main>
+<footer class="footer shell"><div class="footer-line"></div><span>GLOBAL FUN GROUP · MUSIC IP OFFICIAL COOPERATION SYSTEM</span></footer>
+<div id="translateToast" class="translate-toast"></div>
+<script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script>
+<script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script>
+<script>
+(function(){
+  var bar=document.getElementById('pageProgress');
+  function update(){var d=document.documentElement;var max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max)*100:0)+'%'}
+  document.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+</body>
+</html>

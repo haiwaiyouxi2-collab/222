@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06111f">
+  <title>VIP 特权体系</title>
+  <style>
+:root{
+  --bg:#030a12;
+  --bg-2:#071422;
+  --panel:rgba(10,27,44,.72);
+  --panel-strong:rgba(9,25,41,.92);
+  --line:rgba(216,176,88,.24);
+  --line-blue:rgba(91,191,255,.2);
+  --gold:#e7c778;
+  --gold-2:#b8913f;
+  --ice:#82d8ff;
+  --text:#f7f8fb;
+  --muted:#a9b5c4;
+  --danger:#ffcb7b;
+  --shadow:0 24px 70px rgba(0,0,0,.38);
+  --radius-xl:30px;
+  --radius-lg:22px;
+  --radius-md:16px;
+  --shell:min(1180px, calc(100% - 40px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:
+radial-gradient(circle at 18% 14%,rgba(34,121,174,.16),transparent 30%),
+radial-gradient(circle at 84% 8%,rgba(190,145,49,.13),transparent 23%),
+linear-gradient(145deg,#02070d 0%,#061321 48%,#02070d 100%);overflow-x:hidden}
+body[dir="rtl"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+button,select,a{font:inherit}
+a{color:inherit;text-decoration:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.shell{width:var(--shell);margin-inline:auto;position:relative;z-index:2}
+.noise{position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.14'/%3E%3C/svg%3E");mix-blend-mode:soft-light;z-index:1}
+.ambient{position:fixed;border-radius:999px;filter:blur(80px);pointer-events:none;z-index:0}
+.ambient-a{width:380px;height:380px;background:rgba(16,115,179,.13);left:-120px;top:18%}
+.ambient-b{width:320px;height:320px;background:rgba(194,146,40,.10);right:-120px;bottom:8%}
+.topbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;width:min(1240px,calc(100% - 28px));margin:14px auto 0;padding:12px 14px 12px 16px;border:1px solid rgba(255,255,255,.08);border-bottom-color:var(--line);border-radius:18px;background:rgba(3,12,22,.72);backdrop-filter:blur(18px);box-shadow:0 12px 40px rgba(0,0,0,.22)}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand-mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;border:1px solid rgba(231,199,120,.5);background:linear-gradient(145deg,rgba(231,199,120,.22),rgba(91,191,255,.08));color:var(--gold);font-weight:800;font-size:20px;box-shadow:inset 0 0 18px rgba(231,199,120,.08)}
+.brand-copy{display:flex;flex-direction:column;line-height:1.05}
+.brand-copy strong{font-size:13px;letter-spacing:.17em}
+.brand-copy small{margin-top:5px;color:var(--muted);font-size:8px;letter-spacing:.16em}
+.language-wrap{display:flex;align-items:center;gap:8px;padding:4px 8px 4px 10px;border:1px solid rgba(255,255,255,.1);border-radius:13px;background:rgba(255,255,255,.04)}
+.globe{color:var(--gold);font-size:17px}
+.language-select{max-width:190px;color:var(--text);border:0;outline:0;background:transparent;padding:8px 28px 8px 2px;cursor:pointer}
+.language-select option{color:#08111b;background:#eef4f8}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:48px;align-items:center;min-height:650px;padding:88px 0 56px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:.23em;text-transform:uppercase}
+.eyebrow:before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero h1{max-width:850px;margin:24px 0 18px;font-size:clamp(46px,7vw,92px);line-height:.98;letter-spacing:-.045em;text-wrap:balance;background:linear-gradient(180deg,#fff 8%,#e9f4ff 42%,#b9cddd 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 14px 50px rgba(50,156,226,.09)}
+.hero-sub{max-width:700px;margin:0;color:#c0cbd8;font-size:clamp(17px,2vw,22px);line-height:1.8;text-wrap:pretty}
+.hero-metrics{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero-metrics>div{min-width:145px;padding:14px 17px;border:1px solid rgba(255,255,255,.08);border-top-color:rgba(231,199,120,.28);border-radius:14px;background:rgba(255,255,255,.035)}
+.hero-metrics strong{display:block;font-size:20px;color:var(--gold)}
+.hero-metrics span{display:block;margin-top:5px;color:#7f91a6;font-size:9px;letter-spacing:.15em}
+.hero-emblem{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:430px;margin-inline:auto;filter:drop-shadow(0 28px 60px rgba(0,0,0,.42))}
+.hero-emblem:before{content:"";position:absolute;inset:15%;border-radius:50%;background:radial-gradient(circle,rgba(231,199,120,.15),rgba(29,108,159,.08) 36%,transparent 70%);box-shadow:0 0 80px rgba(86,180,236,.08)}
+.orbit{position:absolute;border-radius:50%;border:1px solid rgba(231,199,120,.24)}
+.orbit-1{inset:5%;animation:spin 26s linear infinite}
+.orbit-2{inset:18%;border-color:rgba(91,191,255,.25);animation:spinReverse 18s linear infinite}
+.orbit-3{inset:31%;border-color:rgba(231,199,120,.38);box-shadow:inset 0 0 40px rgba(231,199,120,.06)}
+.orbit-1:after,.orbit-2:after{content:"";position:absolute;top:50%;left:-4px;width:8px;height:8px;border-radius:50%;background:var(--gold);box-shadow:0 0 18px var(--gold)}
+.orbit-2:after{left:auto;right:-4px;background:var(--ice);box-shadow:0 0 18px var(--ice)}
+.vip-core{position:relative;display:grid;place-items:center;width:138px;height:138px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:linear-gradient(145deg,rgba(231,199,120,.17),rgba(6,19,33,.94));box-shadow:inset 0 0 35px rgba(231,199,120,.12),0 0 0 8px rgba(255,255,255,.02)}
+.vip-core span{font-size:14px;letter-spacing:.26em;color:var(--gold);margin-left:.26em}
+.vip-core b{font-size:46px;line-height:1;color:#fff;font-weight:300}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes spinReverse{to{transform:rotate(-360deg)}}
+.intro-section,.matrix-section,.other-section{padding:78px 0 20px}
+.section-heading{display:grid;grid-template-columns:68px 1fr;gap:18px;align-items:start;margin-bottom:28px}
+.section-index{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;border:1px solid var(--line);color:var(--gold);font-size:12px;letter-spacing:.12em;background:rgba(231,199,120,.05)}
+.section-heading h2{margin:0 0 10px;font-size:clamp(28px,4vw,48px);line-height:1.12;letter-spacing:-.02em}
+.section-heading p{max-width:820px;margin:0;color:var(--muted);font-size:16px;line-height:1.8}
+.benefit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.benefit-card{position:relative;min-height:250px;padding:26px;border:1px solid rgba(255,255,255,.08);border-top-color:rgba(231,199,120,.34);border-radius:var(--radius-lg);background:linear-gradient(160deg,rgba(13,34,54,.92),rgba(6,20,34,.7));box-shadow:var(--shadow);overflow:hidden;transition:.25s ease}
+.benefit-card:hover{transform:translateY(-4px);border-color:rgba(231,199,120,.35)}
+.benefit-card:after{content:"";position:absolute;right:-60px;bottom:-80px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(86,180,236,.13),transparent 68%)}
+.benefit-icon{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;border:1px solid rgba(231,199,120,.25);color:var(--gold);font-size:20px;background:rgba(231,199,120,.06)}
+.benefit-card h3{margin:32px 0 12px;font-size:22px}
+.benefit-card p{margin:0;color:#aebdca;line-height:1.8;font-size:14px}
+.desktop-table-wrap{border:1px solid rgba(255,255,255,.08);border-top-color:var(--line);border-radius:var(--radius-lg);background:rgba(6,20,34,.76);overflow:auto;box-shadow:var(--shadow)}
+.vip-table{width:100%;min-width:880px;border-collapse:collapse}
+.vip-table th,.vip-table td{padding:17px 16px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left;white-space:nowrap}
+body[dir="rtl"] .vip-table th,body[dir="rtl"] .vip-table td{text-align:right}
+.vip-table th{position:sticky;top:0;color:#94a8ba;font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;background:#0a1a2a}
+.vip-table tbody tr{transition:.2s ease}
+.vip-table tbody tr:hover{background:rgba(231,199,120,.045)}
+.vip-table td:first-child{color:var(--gold);font-weight:800}
+.vip-table tbody tr:nth-last-child(-n+3){background:linear-gradient(90deg,rgba(231,199,120,.05),transparent)}
+.mobile-levels{display:none}
+.story-section{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:60px 0 10px}
+.story-card{position:relative;padding:30px;border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-lg);background:linear-gradient(160deg,rgba(10,28,46,.8),rgba(5,17,29,.88));overflow:hidden}
+.story-card:before{content:"";position:absolute;left:0;top:0;width:100%;height:2px;background:linear-gradient(90deg,var(--gold),transparent 60%)}
+.story-kicker{display:block;margin-bottom:22px;color:var(--gold);font-size:11px;letter-spacing:.16em}
+.story-card h3{margin:0 0 14px;font-size:24px;line-height:1.25}
+.story-card p{margin:0;color:#aebdca;line-height:1.9;font-size:14px}
+.other-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.other-link{display:flex;align-items:center;justify-content:space-between;min-height:72px;padding:16px 18px;border:1px solid rgba(255,255,255,.08);border-radius:16px;background:rgba(255,255,255,.035);transition:.22s ease}
+.other-link:hover{transform:translateY(-2px);border-color:rgba(231,199,120,.3);background:rgba(231,199,120,.055)}
+.other-link span{font-size:14px}
+.other-link b{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;color:var(--gold);background:rgba(231,199,120,.08);font-weight:400}
+.footer{padding:70px 0 42px;color:#7e8e9f;text-align:center;font-size:12px;line-height:1.7}
+.footer-line{width:100%;height:1px;margin-bottom:26px;background:linear-gradient(90deg,transparent,rgba(231,199,120,.24),transparent)}
+.footer span{display:block;margin-top:12px;font-size:9px;letter-spacing:.18em}
+.placeholder-page{display:grid;place-items:center;min-height:100vh;padding:24px}
+.placeholder-card{position:relative;z-index:2;width:min(680px,100%);padding:44px;border:1px solid var(--line);border-radius:28px;background:rgba(8,24,40,.9);box-shadow:var(--shadow);text-align:center}
+.placeholder-card h1{font-size:clamp(34px,7vw,64px);margin:24px 0 16px}
+.placeholder-card p{color:var(--muted);line-height:1.8}
+.back-btn{display:inline-flex;margin-top:24px;padding:13px 20px;border:1px solid rgba(231,199,120,.35);border-radius:14px;color:var(--gold);background:rgba(231,199,120,.06)}
+@media (max-width:900px){
+  :root{--shell:min(100% - 28px,760px)}
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:72px;gap:20px}
+  .hero-copy{text-align:center}
+  .eyebrow{justify-content:center}
+  .hero-sub{margin-inline:auto}
+  .hero-metrics{justify-content:center}
+  .hero-emblem{width:min(420px,82vw);order:-1;margin-top:8px}
+  .benefit-grid,.story-section{grid-template-columns:1fr}
+  .benefit-card{min-height:210px}
+  .other-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:680px){
+  :root{--shell:calc(100% - 24px);--radius-lg:18px}
+  .topbar{width:calc(100% - 16px);margin-top:8px;border-radius:15px;padding:9px 10px}
+  .brand-copy small{display:none}
+  .brand-mark{width:36px;height:36px}
+  .language-wrap{max-width:54%;padding-inline:7px}
+  .language-select{max-width:100%;font-size:12px;padding-right:20px}
+  .hero{padding:44px 0 30px}
+  .hero h1{font-size:clamp(38px,13vw,58px)}
+  .hero-sub{font-size:15px;line-height:1.75}
+  .hero-emblem{width:min(340px,86vw)}
+  .hero-metrics{display:grid;grid-template-columns:repeat(3,1fr);width:100%;gap:8px}
+  .hero-metrics>div{min-width:0;padding:11px 8px}
+  .hero-metrics strong{font-size:15px}
+  .hero-metrics span{font-size:7px;letter-spacing:.06em}
+  .intro-section,.matrix-section,.other-section{padding-top:54px}
+  .section-heading{grid-template-columns:48px 1fr;gap:12px}
+  .section-index{width:40px;height:40px;border-radius:12px}
+  .section-heading h2{font-size:28px}
+  .section-heading p{font-size:14px;line-height:1.7}
+  .benefit-grid{gap:12px}
+  .benefit-card{padding:22px;min-height:auto}
+  .benefit-card h3{margin-top:24px;font-size:20px}
+  .desktop-table-wrap{display:none}
+  .mobile-levels{display:block}
+  .level-picker{display:flex;gap:8px;overflow:auto;padding:2px 2px 12px;scrollbar-width:none}
+  .level-picker::-webkit-scrollbar{display:none}
+  .level-chip{flex:0 0 auto;padding:10px 13px;border:1px solid rgba(255,255,255,.09);border-radius:12px;color:#8fa0b2;background:rgba(255,255,255,.035);cursor:pointer}
+  .level-chip.active{color:#07111b;border-color:var(--gold);background:linear-gradient(135deg,#f0d58b,#b8903f);font-weight:800}
+  .level-card{margin:0;padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(15,37,58,.96),rgba(5,18,31,.95));box-shadow:var(--shadow)}
+  .level-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+  .level-card-head h3{margin:0;color:var(--gold);font-size:30px}
+  .level-card-head span{font-size:10px;color:#8394a5;letter-spacing:.12em}
+  .level-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .level-stat{padding:13px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.035)}
+  .level-stat small{display:block;color:#8294a7;font-size:10px;line-height:1.4}
+  .level-stat strong{display:block;margin-top:7px;font-size:16px;overflow-wrap:anywhere}
+  .story-section{padding-top:42px;gap:12px}
+  .story-card{padding:23px}
+  .other-grid{grid-template-columns:1fr;gap:10px}
+  .footer{padding-top:52px}
+  .placeholder-card{padding:28px 22px}
+}
+@media (orientation:landscape) and (max-height:560px) and (max-width:980px){
+  .topbar{position:relative}
+  .hero{grid-template-columns:1.2fr .8fr;min-height:auto;padding:34px 0 24px;text-align:left;gap:20px}
+  body[dir="rtl"] .hero{text-align:right}
+  .hero-copy{text-align:inherit}
+  .eyebrow{justify-content:flex-start}
+  body[dir="rtl"] .eyebrow{justify-content:flex-end}
+  .hero h1{font-size:42px}
+  .hero-sub{font-size:14px;margin:0}
+  .hero-emblem{order:initial;width:260px}
+  .hero-metrics{justify-content:flex-start;margin-top:18px}
+  .benefit-grid{grid-template-columns:repeat(3,1fr)}
+  .benefit-card{padding:18px}
+  .benefit-card h3{font-size:17px;margin-top:18px}
+  .benefit-card p{font-size:12px}
+  .story-section{grid-template-columns:repeat(3,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.orbit{animation:none!important}.benefit-card,.other-link{transition:none!important}}
+
+
+/* VIP 页双核心入口 */
+.top-actions{display:flex;align-items:center;gap:8px;min-width:0}
+.quick-link{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:9px 12px;border:1px solid rgba(255,255,255,.09);border-radius:12px;background:rgba(255,255,255,.045);color:#d8e3ed;font-size:11px;font-weight:800;white-space:nowrap}
+.quick-link.group-entry{border-color:rgba(231,199,120,.4);background:linear-gradient(135deg,rgba(231,199,120,.17),rgba(255,255,255,.03));color:#ffe5a0}
+.quick-link.media-entry{border-color:rgba(130,216,255,.3);background:linear-gradient(135deg,rgba(130,216,255,.12),rgba(255,255,255,.03));color:#dcf7ff}
+.quick-link i{font-style:normal;color:var(--gold)}
+.other-link.featured-group{border-color:rgba(231,199,120,.45);background:linear-gradient(135deg,rgba(231,199,120,.15),rgba(255,255,255,.035));color:#ffe6a2}
+.other-link.featured-media{border-color:rgba(130,216,255,.34);background:linear-gradient(135deg,rgba(130,216,255,.12),rgba(255,255,255,.03));color:#ddf8ff}.other-link.featured-center{border-color:rgba(255,255,255,.16);background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(231,199,120,.055));color:#f4f7fb}
+@media(max-width:760px){.top-actions{gap:5px}.quick-link{width:39px;min-height:39px;padding:8px;border-radius:11px}.quick-link span{display:none}.language-wrap{padding-left:6px;padding-right:6px}}
+
+</style>
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head>
+<body>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+  <div class="noise"></div>
+
+  <header class="topbar">
+    <a class="brand" href="index.html" aria-label="Global Fun">
+      <span class="brand-mark">G</span>
+      <span class="brand-copy"><strong>GLOBAL FUN</strong><small>PREMIUM SERVICES</small></span>
+    </a>
+    <div class="top-actions"><a class="quick-link investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="quick-link posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a>
+      <a class="quick-link group-entry" href="group.html"><i>◆</i><span id="topGroupLabel">集团业务版图</span></a>
+      <a class="quick-link media-entry" href="../index.html" target="_blank" rel="noopener"><i>↗</i><span id="topMediaLabel">传媒工具</span></a>
+      <div class="language-wrap">
+        <label class="sr-only" for="languageSelect">Language</label>
+        <span class="globe" aria-hidden="true">◎</span>
+        <select id="languageSelect" class="language-select" aria-label="Language selector"></select>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero shell">
+      <div class="hero-copy">
+        <span class="eyebrow">GLOBAL ELITE · VIP</span>
+        <h1 id="heroTitle"></h1>
+        <p id="heroSub" class="hero-sub"></p>
+        <div class="hero-metrics" aria-label="VIP highlights">
+          <div><strong>VIP 0–11</strong><span>LEVEL SYSTEM</span></div>
+          <div><strong>24</strong><span>LANGUAGES</span></div>
+          <div><strong>4</strong><span>SCREEN MODES</span></div>
+        </div>
+      </div>
+      <div class="hero-emblem" aria-hidden="true">
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+        <div class="vip-core"><span>VIP</span><b>11</b></div>
+      </div>
+    </section>
+
+    <section class="shell intro-section">
+      <div class="section-heading">
+        <span class="section-index">01</span>
+        <div><h2 id="introTitle"></h2><p id="introBody"></p></div>
+      </div>
+      <div id="benefitGrid" class="benefit-grid"></div>
+    </section>
+
+    <section class="shell matrix-section">
+      <div class="section-heading">
+        <span class="section-index">02</span>
+        <div><h2 id="matrixTitle"></h2><p id="matrixSub"></p></div>
+      </div>
+
+      <div class="desktop-table-wrap">
+        <table class="vip-table">
+          <thead><tr id="vipTableHead"></tr></thead>
+          <tbody id="vipTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="mobile-levels">
+        <div class="level-picker" id="levelPicker"></div>
+        <article class="level-card" id="levelCard"></article>
+      </div>
+    </section>
+
+    <section class="shell story-section" id="storySection"></section>
+
+    <section class="shell other-section">
+      <div class="section-heading">
+        <span class="section-index">03</span>
+        <div><h2 id="otherTitle"></h2><p id="otherSub"></p></div>
+      </div>
+      <nav id="otherGrid" class="other-grid" aria-label="Other products and services"><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav>
+    </section>
+  </main>
+
+  <footer class="footer shell">
+    <div class="footer-line"></div>
+    <p id="disclaimer"></p>
+    <span>GLOBAL FUN · PREMIUM SERVICE SYSTEM</span>
+  </footer>
+
+  <script>
+window.HIGO_TRANSLATIONS = {"zh-CN":{"name":"简体中文","heroTitle":"VIP 特权体系","heroSub":"消费即战略投资，奢华生活与事业资源双引擎赋能。你的每一笔有效行为，都在打开更高等级的专属权益。","introTitle":"为什么选择 VIP 特权？","introBody":"这不是普通的等级展示，而是一套围绕生活礼遇、资源连接与身份价值构建的成长体系。","benefits":[["消费即资产沉淀","有效流水可按会员等级转化为酒店、度假村、公寓等专属消费额度。"],["越级资源裂变","VIP9 及以上可申请政策、流量、技术与资本等资源对接服务。"],["重利派送计划","腕表、别墅、公寓及跨国度假权益，按等级与审核条件逐步解锁。"]],"matrixTitle":"VIP 等级权益矩阵","matrixSub":"桌面端展示完整矩阵；手机端自动转换为逐级权益卡片，避免横向表格挤压。","sections":[["消费即资产","每一笔有效流水可依据会员等级转换为集团旗下酒店、度假村或公寓的消费额度。符合规则的实物权益，可按正式协议申请分期兑现或等价置换。"],["VIP9 专属资源赋能","高级会员可提交资源需求，申请政策信息、产业合作、流量推广、技术顾问与资本对接。所有服务均需审核、预约并以最终书面协议为准。"],["圈层特权与隐私","特定等级可获得高端活动、商务考察及定向交流资格。资源对接采用保密流程，会员信息仅在授权范围内使用。"]],"otherTitle":"其他产品与业务说明","otherSub":"选择需要了解的服务，进入对应的独立说明页面。","table":["VIP 等级","投注返利","手续费","VIP 宝箱","最高单价","升级充值","邀请人数"],"buttons":["条款与隐私","忘记密码","手机 PWA 教学","USDT 存款教学","取款常见问题","代理合作优势"],"disclaimer":"页面内容依据你提供的原始文档重新排版。具体权益、条件、审核与兑现方式，以平台最终协议及当地适用法律为准。"},"zh-TW":{"name":"繁體中文","heroTitle":"VIP 特權體系","heroSub":"消費即戰略投資，奢華生活與事業資源雙引擎賦能。你的每一筆有效行為，都在開啟更高等級的專屬權益。","introTitle":"為什麼選擇 VIP 特權？","introBody":"這不是普通的等級展示，而是一套圍繞生活禮遇、資源連結與身份價值建立的成長體系。","benefits":[["消費即資產沉澱","有效流水可依會員等級轉化為酒店、度假村、公寓等專屬消費額度。"],["越級資源裂變","VIP9 以上可申請政策、流量、技術與資本等資源對接服務。"],["重利派送計畫","腕錶、別墅、公寓及跨國度假權益，依等級與審核條件逐步解鎖。"]],"matrixTitle":"VIP 等級權益矩陣","matrixSub":"桌面端顯示完整矩陣；手機端自動轉為逐級權益卡，避免橫向表格擁擠。","sections":[["消費即資產","每一筆有效流水可依會員等級轉換為集團旗下酒店、度假村或公寓的消費額度。符合規則的實物權益，可依正式協議申請分期兌現或等價置換。"],["VIP9 專屬資源賦能","高級會員可提交資源需求，申請政策資訊、產業合作、流量推廣、技術顧問與資本對接。所有服務均須審核、預約並以最終書面協議為準。"],["圈層特權與隱私","特定等級可取得高端活動、商務考察及定向交流資格。資源對接採保密流程，會員資訊僅在授權範圍內使用。"]],"otherTitle":"其他產品與業務說明","otherSub":"選擇需要了解的服務，進入對應的獨立說明頁面。","table":["VIP 等級","投注返利","手續費","VIP 寶箱","最高單價","升級充值","邀請人數"],"buttons":["條款與隱私","忘記密碼","手機 PWA 教學","USDT 存款教學","取款常見問題","代理合作優勢"],"disclaimer":"頁面內容依據你提供的原始文件重新排版。具體權益、條件、審核與兌現方式，以平台最終協議及當地適用法律為準。"},"en":{"name":"English","heroTitle":"VIP Privilege System","heroSub":"Turn qualified activity into strategic value through a dual engine of premium lifestyle benefits and business resources.","introTitle":"Why choose VIP privileges?","introBody":"More than a tier display, this is a growth system built around lifestyle access, resource connections and status value.","benefits":[["Activity becomes value","Qualified turnover may be converted, by tier, into dedicated allowances for hotels, resorts and apartments."],["Higher-tier resource access","VIP9 and above may apply for policy, traffic, technology and capital connection services."],["Premium reward program","Watches, villas, apartments and international travel benefits unlock progressively, subject to tier and approval."]],"matrixTitle":"VIP Benefits Matrix","matrixSub":"A complete matrix is shown on desktop, while mobile automatically switches to readable tier cards.","sections":[["Activity as an asset","Qualified turnover may be converted according to membership tier into allowances for group hotels, resorts or apartments. Eligible physical benefits may be requested for staged delivery or equivalent substitution under a formal agreement."],["VIP9 resource empowerment","Advanced members may submit resource needs and apply for policy information, industry cooperation, traffic promotion, technical consulting and capital introductions. Every service requires review, scheduling and a final written agreement."],["Circle access and privacy","Selected tiers may receive access to premium events, business visits and targeted exchanges. Resource matching follows a confidential process and member information is used only within authorized scope."]],"otherTitle":"Other products and services","otherSub":"Choose a service to open its dedicated information page.","table":["VIP Tier","Bet Rebate","Fee","VIP Chest","Max Unit","Upgrade Deposit","Invites"],"buttons":["Terms & Privacy","Forgot Password","Mobile PWA Guide","USDT Deposit Guide","Withdrawal FAQ","Agent Advantages"],"disclaimer":"This page reformats the source document you provided. Actual benefits, conditions, approval and fulfillment are subject to the platform’s final agreement and applicable local law."},"es":{"name":"Español","heroTitle":"Sistema de Privilegios VIP","heroSub":"Convierte la actividad válida en valor estratégico mediante un doble motor de beneficios de estilo de vida y recursos empresariales.","introTitle":"¿Por qué elegir los privilegios VIP?","introBody":"Más que una tabla de niveles, es un sistema de crecimiento basado en experiencias, conexiones de recursos y valor de estatus.","benefits":[["La actividad se convierte en valor","El volumen válido puede transformarse, según el nivel, en saldo para hoteles, resorts y apartamentos."],["Acceso a recursos superiores","VIP9 o superior puede solicitar conexiones de políticas, tráfico, tecnología y capital."],["Programa de recompensas premium","Relojes, villas, apartamentos y viajes internacionales se desbloquean gradualmente según nivel y aprobación."]],"matrixTitle":"Matriz de Beneficios VIP","matrixSub":"En escritorio se muestra la matriz completa; en móvil se convierte automáticamente en tarjetas por nivel.","sections":[["Actividad como activo","El volumen válido puede convertirse según el nivel en saldo para hoteles, resorts o apartamentos del grupo. Los beneficios físicos elegibles pueden solicitarse por etapas o sustituirse por un valor equivalente mediante acuerdo formal."],["Impulso de recursos VIP9","Los miembros avanzados pueden presentar necesidades y solicitar información de políticas, cooperación industrial, promoción, consultoría técnica y conexión de capital. Todo servicio requiere revisión, reserva y acuerdo escrito final."],["Acceso a círculos y privacidad","Algunos niveles pueden acceder a eventos premium, visitas empresariales e intercambios dirigidos. La conexión de recursos sigue un proceso confidencial y los datos se usan solo dentro del alcance autorizado."]],"otherTitle":"Otros productos y servicios","otherSub":"Elige un servicio para abrir su página de información independiente.","table":["Nivel VIP","Reembolso","Comisión","Cofre VIP","Máx. unidad","Depósito de mejora","Invitados"],"buttons":["Términos y privacidad","Olvidé la contraseña","Guía PWA móvil","Guía de depósito USDT","Preguntas de retiro","Ventajas de agente"],"disclaimer":"Esta página reorganiza el documento fuente proporcionado. Los beneficios, condiciones, aprobación y cumplimiento reales están sujetos al acuerdo final de la plataforma y a la ley local aplicable."},"pt":{"name":"Português","heroTitle":"Sistema de Privilégios VIP","heroSub":"Transforme atividade qualificada em valor estratégico com benefícios de estilo de vida e recursos empresariais.","introTitle":"Por que escolher privilégios VIP?","introBody":"Mais do que uma tabela de níveis, é um sistema de crescimento baseado em experiências, conexões e valor de status.","benefits":[["Atividade vira valor","O volume válido pode ser convertido, conforme o nível, em créditos para hotéis, resorts e apartamentos."],["Acesso a recursos superiores","VIP9 ou superior pode solicitar conexões de políticas, tráfego, tecnologia e capital."],["Programa premium de recompensas","Relógios, villas, apartamentos e viagens internacionais são liberados conforme nível e aprovação."]],"matrixTitle":"Matriz de Benefícios VIP","matrixSub":"No computador aparece a matriz completa; no celular ela vira cartões legíveis por nível.","sections":[["Atividade como ativo","O volume válido pode ser convertido conforme o nível em créditos para hotéis, resorts ou apartamentos do grupo. Benefícios físicos elegíveis podem ser solicitados em etapas ou substituídos por valor equivalente mediante acordo formal."],["Recursos exclusivos VIP9","Membros avançados podem enviar necessidades e solicitar informações de políticas, cooperação, promoção, consultoria técnica e conexão de capital. Todo serviço exige análise, agendamento e acordo escrito final."],["Círculo e privacidade","Níveis selecionados podem receber acesso a eventos premium, visitas empresariais e encontros direcionados. A conexão de recursos segue processo confidencial e os dados são usados apenas dentro do escopo autorizado."]],"otherTitle":"Outros produtos e serviços","otherSub":"Escolha um serviço para abrir sua página dedicada.","table":["Nível VIP","Reembolso","Taxa","Baú VIP","Máx. unitário","Depósito upgrade","Convites"],"buttons":["Termos e privacidade","Esqueci a senha","Guia PWA móvel","Guia de depósito USDT","FAQ de saque","Vantagens de agente"],"disclaimer":"Esta página reorganiza o documento fornecido. Benefícios, condições, aprovação e entrega dependem do acordo final da plataforma e da legislação local aplicável."},"fr":{"name":"Français","heroTitle":"Système de Privilèges VIP","heroSub":"Transformez l’activité admissible en valeur stratégique grâce aux avantages de style de vie et aux ressources professionnelles.","introTitle":"Pourquoi choisir les privilèges VIP ?","introBody":"Plus qu’un tableau de niveaux, c’est un système de progression fondé sur les expériences, les connexions et la valeur du statut.","benefits":[["L’activité devient une valeur","Le volume admissible peut être converti, selon le niveau, en crédits pour hôtels, resorts et appartements."],["Accès aux ressources supérieures","VIP9 et plus peuvent demander des mises en relation en matière de politiques, trafic, technologie et capital."],["Programme de récompenses premium","Montres, villas, appartements et voyages internationaux se débloquent selon le niveau et l’approbation."]],"matrixTitle":"Matrice des Avantages VIP","matrixSub":"La matrice complète s’affiche sur ordinateur ; sur mobile, elle devient automatiquement des cartes par niveau.","sections":[["L’activité comme actif","Le volume admissible peut être converti selon le niveau en crédits pour les hôtels, resorts ou appartements du groupe. Les avantages physiques éligibles peuvent être livrés par étapes ou remplacés par une valeur équivalente via un accord formel."],["Ressources exclusives VIP9","Les membres avancés peuvent soumettre leurs besoins et demander des informations de politique, des coopérations, de la promotion, du conseil technique et des introductions de capitaux. Chaque service exige examen, rendez-vous et accord écrit final."],["Cercle et confidentialité","Certains niveaux peuvent accéder à des événements premium, des visites d’affaires et des échanges ciblés. La mise en relation suit un processus confidentiel et les données ne sont utilisées que dans le cadre autorisé."]],"otherTitle":"Autres produits et services","otherSub":"Choisissez un service pour ouvrir sa page d’information dédiée.","table":["Niveau VIP","Remise","Frais","Coffre VIP","Max. unité","Dépôt upgrade","Invitations"],"buttons":["Conditions et confidentialité","Mot de passe oublié","Guide PWA mobile","Guide dépôt USDT","FAQ retrait","Avantages agent"],"disclaimer":"Cette page remet en forme le document source fourni. Les avantages, conditions, validations et livraisons réels dépendent de l’accord final de la plateforme et du droit local applicable."},"de":{"name":"Deutsch","heroTitle":"VIP-Privilegiensystem","heroSub":"Qualifizierte Aktivität wird durch Premium-Lifestyle-Vorteile und geschäftliche Ressourcen zu strategischem Wert.","introTitle":"Warum VIP-Privilegien wählen?","introBody":"Mehr als eine Stufentabelle: ein Wachstumssystem rund um Erlebnisse, Ressourcenzugang und Statuswert.","benefits":[["Aktivität wird zu Wert","Qualifizierter Umsatz kann je nach Stufe in Guthaben für Hotels, Resorts und Apartments umgewandelt werden."],["Zugang zu höheren Ressourcen","Ab VIP9 können Verbindungen zu Politik, Reichweite, Technologie und Kapital beantragt werden."],["Premium-Prämienprogramm","Uhren, Villen, Apartments und internationale Reisen werden je nach Stufe und Genehmigung freigeschaltet."]],"matrixTitle":"VIP-Vorteilsmatrix","matrixSub":"Desktop zeigt die vollständige Matrix; mobil wird sie automatisch in lesbare Stufenkarten umgewandelt.","sections":[["Aktivität als Vermögenswert","Qualifizierter Umsatz kann gemäß Mitgliedsstufe in Guthaben für Hotels, Resorts oder Apartments der Gruppe umgewandelt werden. Geeignete Sachvorteile können per Vertrag gestaffelt geliefert oder gleichwertig ersetzt werden."],["VIP9-Ressourcenförderung","Fortgeschrittene Mitglieder können Bedarf einreichen und Informationen zu Politik, Kooperation, Promotion, technischer Beratung und Kapitalverbindungen beantragen. Jeder Service erfordert Prüfung, Terminierung und eine endgültige schriftliche Vereinbarung."],["Netzwerk und Datenschutz","Ausgewählte Stufen können Zugang zu Premium-Events, Geschäftsreisen und gezielten Austauschen erhalten. Die Vermittlung erfolgt vertraulich; Mitgliedsdaten werden nur im autorisierten Umfang verwendet."]],"otherTitle":"Weitere Produkte und Services","otherSub":"Wählen Sie einen Service und öffnen Sie die zugehörige Informationsseite.","table":["VIP-Stufe","Rückvergütung","Gebühr","VIP-Truhe","Max. Einheit","Upgrade-Einzahlung","Einladungen"],"buttons":["Bedingungen & Datenschutz","Passwort vergessen","Mobile-PWA-Anleitung","USDT-Einzahlung","Auszahlungs-FAQ","Agentenvorteile"],"disclaimer":"Diese Seite gestaltet das bereitgestellte Quelldokument neu. Tatsächliche Vorteile, Bedingungen, Genehmigung und Erfüllung unterliegen der endgültigen Plattformvereinbarung und dem anwendbaren Recht."},"it":{"name":"Italiano","heroTitle":"Sistema di Privilegi VIP","heroSub":"Trasforma l’attività qualificata in valore strategico con vantaggi lifestyle e risorse aziendali.","introTitle":"Perché scegliere i privilegi VIP?","introBody":"Più di una tabella livelli: un sistema di crescita fondato su esperienze, connessioni e valore dello status.","benefits":[["L’attività diventa valore","Il volume valido può essere convertito, in base al livello, in crediti per hotel, resort e appartamenti."],["Accesso a risorse superiori","VIP9 e oltre possono richiedere collegamenti relativi a politiche, traffico, tecnologia e capitale."],["Programma premi premium","Orologi, ville, appartamenti e viaggi internazionali si sbloccano secondo livello e approvazione."]],"matrixTitle":"Matrice dei Vantaggi VIP","matrixSub":"Su desktop appare la matrice completa; su mobile diventa automaticamente una serie di schede per livello.","sections":[["Attività come patrimonio","Il volume valido può essere convertito, in base al livello, in crediti per hotel, resort o appartamenti del gruppo. I benefici fisici idonei possono essere consegnati a fasi o sostituiti con valore equivalente tramite accordo formale."],["Risorse esclusive VIP9","I membri avanzati possono inviare esigenze e richiedere informazioni su politiche, cooperazione, promozione, consulenza tecnica e collegamenti di capitale. Ogni servizio richiede verifica, prenotazione e accordo scritto finale."],["Accesso al network e privacy","Determinati livelli possono accedere a eventi premium, visite aziendali e incontri mirati. Il matching segue un processo riservato e i dati sono usati solo nell’ambito autorizzato."]],"otherTitle":"Altri prodotti e servizi","otherSub":"Scegli un servizio per aprire la relativa pagina informativa.","table":["Livello VIP","Rimborso","Commissione","Cassa VIP","Max unità","Deposito upgrade","Inviti"],"buttons":["Termini e privacy","Password dimenticata","Guida PWA mobile","Guida deposito USDT","FAQ prelievi","Vantaggi agente"],"disclaimer":"Questa pagina riorganizza il documento fornito. Vantaggi, condizioni, approvazione ed erogazione effettivi dipendono dall’accordo finale della piattaforma e dalla legge locale applicabile."},"nl":{"name":"Nederlands","heroTitle":"VIP-Privilegesysteem","heroSub":"Zet gekwalificeerde activiteit om in strategische waarde met lifestylevoordelen en zakelijke middelen.","introTitle":"Waarom VIP-privileges kiezen?","introBody":"Meer dan een niveautabel: een groeisysteem rond ervaringen, connecties en statuswaarde.","benefits":[["Activiteit wordt waarde","Gekwalificeerde omzet kan per niveau worden omgezet in tegoed voor hotels, resorts en appartementen."],["Toegang tot hogere middelen","VIP9 en hoger kunnen koppelingen aanvragen voor beleid, verkeer, technologie en kapitaal."],["Premium beloningsprogramma","Horloges, villa’s, appartementen en internationale reizen worden vrijgegeven op basis van niveau en goedkeuring."]],"matrixTitle":"VIP-Voordelenmatrix","matrixSub":"Desktop toont de volledige matrix; mobiel schakelt automatisch over naar duidelijke niveaukaarten.","sections":[["Activiteit als bezit","Gekwalificeerde omzet kan volgens het lidmaatschapsniveau worden omgezet in tegoed voor groepshotels, resorts of appartementen. Geschikte fysieke voordelen kunnen gefaseerd worden geleverd of gelijkwaardig worden vervangen via een formele overeenkomst."],["VIP9-resources","Gevorderde leden kunnen behoeften indienen en informatie, samenwerking, promotie, technisch advies en kapitaalintroducties aanvragen. Elke dienst vereist beoordeling, planning en een definitieve schriftelijke overeenkomst."],["Netwerk en privacy","Geselecteerde niveaus kunnen toegang krijgen tot premium evenementen, bedrijfsbezoeken en gerichte uitwisselingen. Matching verloopt vertrouwelijk en gegevens worden alleen binnen de toegestane scope gebruikt."]],"otherTitle":"Andere producten en diensten","otherSub":"Kies een dienst om de bijbehorende informatiepagina te openen.","table":["VIP-niveau","Rebate","Kosten","VIP-kist","Max. eenheid","Upgrade-storting","Uitnodigingen"],"buttons":["Voorwaarden & privacy","Wachtwoord vergeten","Mobiele PWA-gids","USDT-stortingsgids","Opname-FAQ","Agentvoordelen"],"disclaimer":"Deze pagina herstructureert het aangeleverde brondocument. Werkelijke voordelen, voorwaarden, goedkeuring en levering vallen onder de definitieve platformovereenkomst en toepasselijke lokale wetgeving."},"pl":{"name":"Polski","heroTitle":"System Przywilejów VIP","heroSub":"Zamień kwalifikowaną aktywność w wartość strategiczną dzięki korzyściom lifestyle i zasobom biznesowym.","introTitle":"Dlaczego warto wybrać przywileje VIP?","introBody":"To więcej niż tabela poziomów — system rozwoju oparty na doświadczeniach, kontaktach i wartości statusu.","benefits":[["Aktywność staje się wartością","Kwalifikowany obrót może być zamieniany, zależnie od poziomu, na środki na hotele, resorty i apartamenty."],["Dostęp do wyższych zasobów","VIP9 i wyżej mogą ubiegać się o kontakty w zakresie polityki, ruchu, technologii i kapitału."],["Program nagród premium","Zegarki, wille, apartamenty i podróże międzynarodowe są odblokowywane zgodnie z poziomem i zatwierdzeniem."]],"matrixTitle":"Macierz Korzyści VIP","matrixSub":"Na komputerze widoczna jest pełna macierz, a na telefonie automatycznie pojawiają się czytelne karty poziomów.","sections":[["Aktywność jako aktywo","Kwalifikowany obrót może być przeliczany według poziomu na środki w hotelach, resortach lub apartamentach grupy. Uprawnione świadczenia rzeczowe mogą być realizowane etapami lub zastępowane równowartością na podstawie formalnej umowy."],["Zasoby VIP9","Zaawansowani członkowie mogą zgłaszać potrzeby i ubiegać się o informacje, współpracę, promocję, doradztwo techniczne oraz kontakty kapitałowe. Każda usługa wymaga oceny, ustalenia terminu i ostatecznej umowy pisemnej."],["Dostęp do kręgu i prywatność","Wybrane poziomy mogą uzyskać dostęp do wydarzeń premium, wizyt biznesowych i ukierunkowanych spotkań. Dobór zasobów jest poufny, a dane używane są wyłącznie w zatwierdzonym zakresie."]],"otherTitle":"Inne produkty i usługi","otherSub":"Wybierz usługę, aby otworzyć jej dedykowaną stronę informacyjną.","table":["Poziom VIP","Zwrot","Opłata","Skrzynia VIP","Maks. jednostka","Wpłata awansowa","Zaproszenia"],"buttons":["Warunki i prywatność","Nie pamiętam hasła","Przewodnik PWA","Wpłata USDT","FAQ wypłat","Korzyści agenta"],"disclaimer":"Ta strona porządkuje dostarczony dokument źródłowy. Rzeczywiste korzyści, warunki, zatwierdzenie i realizacja podlegają końcowej umowie platformy oraz właściwemu prawu lokalnemu."},"ru":{"name":"Русский","heroTitle":"Система VIP-привилегий","heroSub":"Преобразуйте квалифицированную активность в стратегическую ценность с помощью премиальных преимуществ и деловых ресурсов.","introTitle":"Почему стоит выбрать VIP-привилегии?","introBody":"Это больше, чем таблица уровней: система роста, основанная на опыте, связях и статусной ценности.","benefits":[["Активность становится ценностью","Квалифицированный оборот может конвертироваться по уровню в лимиты для отелей, курортов и апартаментов."],["Доступ к расширенным ресурсам","VIP9 и выше могут запрашивать связи в сфере политики, трафика, технологий и капитала."],["Премиальная программа наград","Часы, виллы, апартаменты и международные поездки открываются по уровню и после одобрения."]],"matrixTitle":"Матрица преимуществ VIP","matrixSub":"На компьютере показана полная матрица, а на мобильном она автоматически превращается в удобные карточки уровней.","sections":[["Активность как актив","Квалифицированный оборот может конвертироваться по уровню в лимиты для отелей, курортов или апартаментов группы. Допустимые материальные преимущества могут предоставляться поэтапно или заменяться эквивалентом по официальному соглашению."],["Ресурсная поддержка VIP9","Продвинутые участники могут подавать запросы на информацию, сотрудничество, продвижение, технические консультации и капитал. Каждая услуга требует проверки, записи и окончательного письменного соглашения."],["Доступ к кругу и конфиденциальность","Некоторые уровни могут получать доступ к премиальным мероприятиям, деловым поездкам и целевым встречам. Подбор ресурсов проходит конфиденциально, а данные используются только в разрешённых пределах."]],"otherTitle":"Другие продукты и услуги","otherSub":"Выберите услугу, чтобы открыть отдельную информационную страницу.","table":["Уровень VIP","Возврат","Комиссия","VIP-сундук","Макс. единица","Депозит для уровня","Приглашения"],"buttons":["Условия и конфиденциальность","Забыли пароль","Мобильный PWA","Пополнение USDT","FAQ по выводу","Преимущества агента"],"disclaimer":"Страница перерабатывает предоставленный исходный документ. Фактические преимущества, условия, одобрение и исполнение регулируются финальным соглашением платформы и применимым местным законодательством."},"uk":{"name":"Українська","heroTitle":"Система VIP-привілеїв","heroSub":"Перетворюйте кваліфіковану активність на стратегічну цінність завдяки преміальним перевагам і бізнес-ресурсам.","introTitle":"Чому обирають VIP-привілеї?","introBody":"Це більше, ніж таблиця рівнів: система розвитку, побудована на досвіді, зв’язках і статусній цінності.","benefits":[["Активність стає цінністю","Кваліфікований оборот може конвертуватися за рівнем у ліміти для готелів, курортів і апартаментів."],["Доступ до розширених ресурсів","VIP9 і вище можуть запитувати зв’язки у сфері політик, трафіку, технологій і капіталу."],["Преміальна програма винагород","Годинники, вілли, апартаменти й міжнародні подорожі відкриваються за рівнем та після схвалення."]],"matrixTitle":"Матриця VIP-переваг","matrixSub":"На комп’ютері відображається повна матриця, а на мобільному вона автоматично перетворюється на картки рівнів.","sections":[["Активність як актив","Кваліфікований оборот може конвертуватися за рівнем у ліміти для готелів, курортів або апартаментів групи. Допустимі матеріальні переваги можуть надаватися поетапно або замінюватися еквівалентом за офіційною угодою."],["Ресурсна підтримка VIP9","Просунуті учасники можуть подавати запити на інформацію, співпрацю, просування, технічні консультації та капітал. Кожна послуга потребує перевірки, запису й остаточної письмової угоди."],["Доступ до кола та приватність","Окремі рівні можуть отримувати доступ до преміальних подій, ділових візитів і цільових зустрічей. Підбір ресурсів є конфіденційним, а дані використовуються лише в дозволених межах."]],"otherTitle":"Інші продукти та послуги","otherSub":"Оберіть послугу, щоб відкрити її окрему інформаційну сторінку.","table":["Рівень VIP","Повернення","Комісія","VIP-скриня","Макс. одиниця","Депозит рівня","Запрошення"],"buttons":["Умови та приватність","Забули пароль","Мобільний PWA","Поповнення USDT","FAQ виведення","Переваги агента"],"disclaimer":"Сторінка переоформлює наданий вихідний документ. Фактичні переваги, умови, схвалення й виконання визначаються фінальною угодою платформи та чинним місцевим законодавством."},"tr":{"name":"Türkçe","heroTitle":"VIP Ayrıcalık Sistemi","heroSub":"Uygun faaliyetleri premium yaşam avantajları ve iş kaynaklarıyla stratejik değere dönüştürün.","introTitle":"Neden VIP ayrıcalıkları?","introBody":"Sadece bir seviye tablosu değil; deneyim, bağlantı ve statü değeri etrafında kurulmuş bir gelişim sistemi.","benefits":[["Faaliyet değere dönüşür","Uygun hacim, seviyeye göre otel, tatil köyü ve daire kredilerine dönüştürülebilir."],["Üst düzey kaynak erişimi","VIP9 ve üzeri politika, trafik, teknoloji ve sermaye bağlantıları için başvurabilir."],["Premium ödül programı","Saat, villa, daire ve uluslararası seyahat avantajları seviye ve onaya göre açılır."]],"matrixTitle":"VIP Avantaj Matrisi","matrixSub":"Masaüstünde tam matris, mobilde ise otomatik olarak okunabilir seviye kartları gösterilir.","sections":[["Faaliyet bir varlıktır","Uygun hacim, üyelik seviyesine göre grup otelleri, tatil köyleri veya daireler için kredilere dönüştürülebilir. Uygun fiziksel avantajlar resmi sözleşmeyle aşamalı teslim veya eşdeğer değişim için talep edilebilir."],["VIP9 kaynak desteği","İleri seviye üyeler ihtiyaçlarını ileterek politika bilgisi, sektör iş birliği, tanıtım, teknik danışmanlık ve sermaye bağlantısı talep edebilir. Her hizmet inceleme, randevu ve nihai yazılı anlaşma gerektirir."],["Çevre erişimi ve gizlilik","Belirli seviyeler premium etkinliklere, iş ziyaretlerine ve hedefli görüşmelere erişebilir. Kaynak eşleştirme gizli yürütülür ve üye verileri yalnızca yetkili kapsamda kullanılır."]],"otherTitle":"Diğer ürün ve hizmetler","otherSub":"İlgili bağımsız bilgi sayfasını açmak için bir hizmet seçin.","table":["VIP Seviye","İade","Ücret","VIP Sandık","Maks. birim","Yükseltme yatırımı","Davet"],"buttons":["Şartlar ve gizlilik","Şifremi unuttum","Mobil PWA rehberi","USDT yatırma rehberi","Çekim SSS","Acenta avantajları"],"disclaimer":"Bu sayfa sağladığınız kaynak belgeyi yeniden düzenler. Gerçek avantajlar, koşullar, onay ve teslimat platformun nihai sözleşmesine ve geçerli yerel hukuka tabidir."},"ar":{"name":"العربية","heroTitle":"نظام امتيازات VIP","heroSub":"حوّل النشاط المؤهل إلى قيمة استراتيجية من خلال مزايا أسلوب الحياة الراقية وموارد الأعمال.","introTitle":"لماذا تختار امتيازات VIP؟","introBody":"أكثر من مجرد جدول مستويات؛ إنه نظام نمو قائم على التجارب والروابط وقيمة المكانة.","benefits":[["النشاط يتحول إلى قيمة","يمكن تحويل الحجم المؤهل حسب المستوى إلى أرصدة للفنادق والمنتجعات والشقق."],["الوصول إلى موارد أعلى","يمكن لأعضاء VIP9 فما فوق طلب روابط في السياسات والتسويق والتقنية ورأس المال."],["برنامج مكافآت مميز","تُفتح مزايا الساعات والفلل والشقق والسفر الدولي وفق المستوى والموافقة."]],"matrixTitle":"مصفوفة مزايا VIP","matrixSub":"تُعرض المصفوفة كاملة على الكمبيوتر، وتتحول تلقائياً على الهاتف إلى بطاقات مستويات واضحة.","sections":[["النشاط كأصل","يمكن تحويل الحجم المؤهل وفق مستوى العضوية إلى أرصدة في فنادق أو منتجعات أو شقق المجموعة. ويمكن طلب المزايا المادية المؤهلة على مراحل أو استبدالها بقيمة مكافئة بموجب اتفاق رسمي."],["تمكين موارد VIP9","يمكن للأعضاء المتقدمين تقديم احتياجاتهم وطلب معلومات سياسات وتعاون صناعي وترويج واستشارات تقنية وربط برأس المال. كل خدمة تتطلب مراجعة وحجزاً واتفاقاً خطياً نهائياً."],["دخول الدوائر والخصوصية","قد تحصل بعض المستويات على دخول فعاليات مميزة وزيارات أعمال ولقاءات موجهة. تتم مطابقة الموارد بسرية ولا تستخدم بيانات الأعضاء إلا ضمن النطاق المصرح به."]],"otherTitle":"منتجات وخدمات أخرى","otherSub":"اختر خدمة لفتح صفحة المعلومات المستقلة الخاصة بها.","table":["مستوى VIP","الاسترداد","الرسوم","صندوق VIP","الحد الأقصى","إيداع الترقية","الدعوات"],"buttons":["الشروط والخصوصية","نسيت كلمة المرور","دليل PWA للهاتف","دليل إيداع USDT","أسئلة السحب","مزايا الوكيل"],"disclaimer":"تعيد هذه الصفحة تنسيق المستند المصدر الذي قدمته. تخضع المزايا والشروط والموافقة والتنفيذ الفعلية للاتفاق النهائي للمنصة وللقانون المحلي المعمول به."},"fa":{"name":"فارسی","heroTitle":"سامانه امتیازات VIP","heroSub":"فعالیت واجد شرایط را با مزایای سبک زندگی ممتاز و منابع تجاری به ارزش راهبردی تبدیل کنید.","introTitle":"چرا امتیازات VIP؟","introBody":"فراتر از جدول سطح‌ها؛ سامانه‌ای برای رشد بر پایه تجربه، ارتباطات و ارزش جایگاه.","benefits":[["فعالیت به ارزش تبدیل می‌شود","گردش واجد شرایط می‌تواند بر اساس سطح به اعتبار هتل، اقامتگاه و آپارتمان تبدیل شود."],["دسترسی به منابع بالاتر","اعضای VIP9 و بالاتر می‌توانند برای ارتباطات سیاستی، ترافیک، فناوری و سرمایه درخواست دهند."],["برنامه پاداش ممتاز","ساعت، ویلا، آپارتمان و سفر بین‌المللی بر اساس سطح و تأیید فعال می‌شود."]],"matrixTitle":"ماتریس مزایای VIP","matrixSub":"در رایانه ماتریس کامل نمایش داده می‌شود و در موبایل به کارت‌های خوانای سطح تبدیل می‌گردد.","sections":[["فعالیت به‌عنوان دارایی","گردش واجد شرایط می‌تواند بر اساس سطح عضویت به اعتبار هتل‌ها، اقامتگاه‌ها یا آپارتمان‌های گروه تبدیل شود. مزایای فیزیکی واجد شرایط با توافق رسمی به‌صورت مرحله‌ای یا جایگزین هم‌ارز قابل درخواست است."],["توانمندسازی منابع VIP9","اعضای پیشرفته می‌توانند نیازهای خود را ثبت و اطلاعات سیاستی، همکاری صنعتی، تبلیغ، مشاوره فنی و ارتباط سرمایه‌ای درخواست کنند. هر خدمت نیازمند بررسی، زمان‌بندی و توافق کتبی نهایی است."],["دسترسی به شبکه و حریم خصوصی","برخی سطح‌ها می‌توانند به رویدادهای ممتاز، بازدیدهای تجاری و تبادل‌های هدفمند دسترسی داشته باشند. تطبیق منابع محرمانه است و اطلاعات اعضا فقط در محدوده مجاز استفاده می‌شود."]],"otherTitle":"محصولات و خدمات دیگر","otherSub":"برای باز کردن صفحه توضیحات مستقل، یک خدمت را انتخاب کنید.","table":["سطح VIP","بازگشت","کارمزد","صندوق VIP","حداکثر واحد","واریز ارتقا","دعوت‌ها"],"buttons":["شرایط و حریم خصوصی","فراموشی رمز","راهنمای PWA موبایل","راهنمای واریز USDT","پرسش‌های برداشت","مزایای نمایندگی"],"disclaimer":"این صفحه سند منبع ارائه‌شده را بازآرایی می‌کند. مزایا، شرایط، تأیید و اجرای واقعی تابع توافق نهایی پلتفرم و قوانین محلی قابل اجراست."},"hi":{"name":"हिन्दी","heroTitle":"VIP विशेषाधिकार प्रणाली","heroSub":"योग्य गतिविधि को प्रीमियम जीवनशैली लाभ और व्यावसायिक संसाधनों के माध्यम से रणनीतिक मूल्य में बदलें।","introTitle":"VIP विशेषाधिकार क्यों चुनें?","introBody":"यह केवल स्तर तालिका नहीं, बल्कि अनुभव, संसाधन संपर्क और प्रतिष्ठा पर आधारित विकास प्रणाली है।","benefits":[["गतिविधि मूल्य बनती है","योग्य टर्नओवर को स्तर के अनुसार होटल, रिसॉर्ट और अपार्टमेंट क्रेडिट में बदला जा सकता है।"],["उच्च संसाधनों तक पहुँच","VIP9 और ऊपर नीति, ट्रैफिक, तकनीक और पूंजी संपर्क सेवाओं के लिए आवेदन कर सकते हैं।"],["प्रीमियम पुरस्कार कार्यक्रम","घड़ियाँ, विला, अपार्टमेंट और अंतरराष्ट्रीय यात्रा लाभ स्तर व स्वीकृति के अनुसार खुलते हैं।"]],"matrixTitle":"VIP लाभ मैट्रिक्स","matrixSub":"डेस्कटॉप पर पूरी तालिका और मोबाइल पर स्वतः पढ़ने योग्य स्तर कार्ड दिखते हैं।","sections":[["गतिविधि एक संपत्ति के रूप में","योग्य टर्नओवर को सदस्य स्तर के अनुसार समूह के होटल, रिसॉर्ट या अपार्टमेंट क्रेडिट में बदला जा सकता है। पात्र भौतिक लाभ औपचारिक समझौते के तहत चरणबद्ध वितरण या समान मूल्य विकल्प के रूप में मांगे जा सकते हैं।"],["VIP9 संसाधन सशक्तिकरण","उन्नत सदस्य अपनी आवश्यकताएँ जमा कर नीति जानकारी, उद्योग सहयोग, प्रचार, तकनीकी परामर्श और पूंजी परिचय का अनुरोध कर सकते हैं। हर सेवा समीक्षा, समय निर्धारण और अंतिम लिखित समझौते के अधीन है।"],["नेटवर्क पहुँच और गोपनीयता","चयनित स्तरों को प्रीमियम कार्यक्रम, व्यावसायिक यात्राएँ और लक्षित संवाद मिल सकते हैं। संसाधन मिलान गोपनीय प्रक्रिया से होता है और सदस्य डेटा केवल अधिकृत सीमा में उपयोग होता है।"]],"otherTitle":"अन्य उत्पाद और सेवाएँ","otherSub":"संबंधित स्वतंत्र जानकारी पृष्ठ खोलने के लिए सेवा चुनें।","table":["VIP स्तर","रिबेट","शुल्क","VIP चेस्ट","अधिकतम इकाई","अपग्रेड जमा","आमंत्रण"],"buttons":["शर्तें और गोपनीयता","पासवर्ड भूल गए","मोबाइल PWA गाइड","USDT जमा गाइड","निकासी FAQ","एजेंट लाभ"],"disclaimer":"यह पृष्ठ आपके दिए स्रोत दस्तावेज़ को पुनः स्वरूपित करता है। वास्तविक लाभ, शर्तें, स्वीकृति और पूर्ति प्लेटफ़ॉर्म के अंतिम समझौते और लागू स्थानीय कानून के अधीन हैं।"},"bn":{"name":"বাংলা","heroTitle":"VIP বিশেষ সুবিধা ব্যবস্থা","heroSub":"যোগ্য কার্যক্রমকে প্রিমিয়াম জীবনধারা সুবিধা ও ব্যবসায়িক সম্পদের মাধ্যমে কৌশলগত মূল্যে রূপান্তর করুন।","introTitle":"কেন VIP সুবিধা বেছে নেবেন?","introBody":"এটি শুধু স্তরের তালিকা নয়; অভিজ্ঞতা, সংযোগ ও মর্যাদার মূল্যকে কেন্দ্র করে একটি উন্নয়ন ব্যবস্থা।","benefits":[["কার্যক্রম মূল্য হয়ে ওঠে","যোগ্য টার্নওভার স্তর অনুযায়ী হোটেল, রিসোর্ট ও অ্যাপার্টমেন্ট ক্রেডিটে রূপান্তর করা যেতে পারে।"],["উচ্চতর সম্পদে প্রবেশ","VIP9 ও তার উপরে নীতি, ট্রাফিক, প্রযুক্তি ও মূলধন সংযোগের জন্য আবেদন করতে পারে।"],["প্রিমিয়াম পুরস্কার কর্মসূচি","ঘড়ি, ভিলা, অ্যাপার্টমেন্ট ও আন্তর্জাতিক ভ্রমণ সুবিধা স্তর ও অনুমোদন অনুযায়ী খোলে।"]],"matrixTitle":"VIP সুবিধা ম্যাট্রিক্স","matrixSub":"ডেস্কটপে পূর্ণ ম্যাট্রিক্স এবং মোবাইলে স্বয়ংক্রিয়ভাবে পড়তে সুবিধাজনক স্তর কার্ড দেখানো হয়।","sections":[["কার্যক্রম একটি সম্পদ","যোগ্য টার্নওভার সদস্য স্তর অনুযায়ী গ্রুপের হোটেল, রিসোর্ট বা অ্যাপার্টমেন্ট ক্রেডিটে রূপান্তর হতে পারে। যোগ্য বাস্তব সুবিধা আনুষ্ঠানিক চুক্তিতে ধাপে ধাপে বা সমমূল্যের বিকল্প হিসেবে চাওয়া যায়।"],["VIP9 সম্পদ সহায়তা","উন্নত সদস্যরা প্রয়োজন জমা দিয়ে নীতি তথ্য, শিল্প সহযোগিতা, প্রচার, প্রযুক্তিগত পরামর্শ ও মূলধন সংযোগ চাইতে পারেন। প্রতিটি সেবা পর্যালোচনা, সময় নির্ধারণ ও চূড়ান্ত লিখিত চুক্তির অধীন।"],["নেটওয়ার্ক ও গোপনীয়তা","নির্বাচিত স্তর প্রিমিয়াম ইভেন্ট, ব্যবসায়িক সফর ও লক্ষ্যভিত্তিক আলোচনায় প্রবেশ পেতে পারে। সম্পদ মিল গোপনীয় এবং সদস্য তথ্য শুধু অনুমোদিত সীমায় ব্যবহৃত হয়।"]],"otherTitle":"অন্যান্য পণ্য ও সেবা","otherSub":"স্বতন্ত্র তথ্য পৃষ্ঠা খুলতে একটি সেবা নির্বাচন করুন।","table":["VIP স্তর","রিবেট","ফি","VIP চেস্ট","সর্বোচ্চ ইউনিট","আপগ্রেড জমা","আমন্ত্রণ"],"buttons":["শর্ত ও গোপনীয়তা","পাসওয়ার্ড ভুলে গেছেন","মোবাইল PWA গাইড","USDT জমা গাইড","উত্তোলন FAQ","এজেন্ট সুবিধা"],"disclaimer":"এই পৃষ্ঠা আপনার দেওয়া উৎস নথিকে নতুনভাবে সাজায়। প্রকৃত সুবিধা, শর্ত, অনুমোদন ও বাস্তবায়ন প্ল্যাটফর্মের চূড়ান্ত চুক্তি এবং প্রযোজ্য স্থানীয় আইনের অধীন।"},"th":{"name":"ไทย","heroTitle":"ระบบสิทธิพิเศษ VIP","heroSub":"เปลี่ยนกิจกรรมที่เข้าเกณฑ์ให้เป็นมูลค่าเชิงกลยุทธ์ด้วยสิทธิประโยชน์ด้านไลฟ์สไตล์และทรัพยากรธุรกิจ","introTitle":"ทำไมต้องเลือกสิทธิพิเศษ VIP?","introBody":"มากกว่าตารางระดับ แต่เป็นระบบการเติบโตที่สร้างจากประสบการณ์ การเชื่อมต่อทรัพยากร และคุณค่าของสถานะ","benefits":[["กิจกรรมเปลี่ยนเป็นมูลค่า","ยอดที่เข้าเกณฑ์สามารถแปลงตามระดับเป็นเครดิตสำหรับโรงแรม รีสอร์ต และอพาร์ตเมนต์"],["เข้าถึงทรัพยากรระดับสูง","VIP9 ขึ้นไปสามารถยื่นขอการเชื่อมต่อด้านนโยบาย ทราฟฟิก เทคโนโลยี และเงินทุน"],["โปรแกรมรางวัลพรีเมียม","นาฬิกา วิลลา อพาร์ตเมนต์ และสิทธิท่องเที่ยวต่างประเทศจะปลดล็อกตามระดับและการอนุมัติ"]],"matrixTitle":"ตารางสิทธิประโยชน์ VIP","matrixSub":"เดสก์ท็อปแสดงตารางครบถ้วน ส่วนมือถือเปลี่ยนเป็นการ์ดแต่ละระดับอัตโนมัติ","sections":[["กิจกรรมในฐานะสินทรัพย์","ยอดที่เข้าเกณฑ์สามารถแปลงตามระดับสมาชิกเป็นเครดิตสำหรับโรงแรม รีสอร์ต หรืออพาร์ตเมนต์ของกลุ่ม สิทธิประโยชน์ที่เป็นทรัพย์สินจริงสามารถขอรับเป็นงวดหรือทดแทนด้วยมูลค่าเทียบเท่าภายใต้ข้อตกลงอย่างเป็นทางการ"],["การสนับสนุนทรัพยากร VIP9","สมาชิกระดับสูงสามารถส่งความต้องการและขอข้อมูลนโยบาย ความร่วมมือทางธุรกิจ การโปรโมต ที่ปรึกษาเทคนิค และการเชื่อมต่อเงินทุน ทุกบริการต้องผ่านการตรวจสอบ นัดหมาย และข้อตกลงเป็นลายลักษณ์อักษร"],["เครือข่ายและความเป็นส่วนตัว","บางระดับอาจได้รับสิทธิ์เข้าร่วมกิจกรรมพรีเมียม เยี่ยมชมธุรกิจ และการพบปะแบบเจาะจง การจับคู่ทรัพยากรเป็นความลับและใช้ข้อมูลสมาชิกเฉพาะในขอบเขตที่อนุญาต"]],"otherTitle":"ผลิตภัณฑ์และบริการอื่น","otherSub":"เลือกบริการเพื่อเปิดหน้าคำอธิบายเฉพาะของบริการนั้น","table":["ระดับ VIP","คืนยอด","ค่าธรรมเนียม","กล่อง VIP","มูลค่าสูงสุด","ฝากเพื่ออัปเกรด","จำนวนเชิญ"],"buttons":["ข้อกำหนดและความเป็นส่วนตัว","ลืมรหัสผ่าน","คู่มือ PWA มือถือ","คู่มือฝาก USDT","คำถามการถอน","ข้อดีของตัวแทน"],"disclaimer":"หน้านี้จัดรูปแบบเอกสารต้นฉบับที่คุณให้ใหม่ สิทธิประโยชน์ เงื่อนไข การอนุมัติ และการส่งมอบจริงขึ้นอยู่กับข้อตกลงสุดท้ายของแพลตฟอร์มและกฎหมายท้องถิ่นที่ใช้บังคับ"},"vi":{"name":"Tiếng Việt","heroTitle":"Hệ thống Đặc quyền VIP","heroSub":"Biến hoạt động hợp lệ thành giá trị chiến lược nhờ quyền lợi phong cách sống cao cấp và nguồn lực kinh doanh.","introTitle":"Vì sao chọn đặc quyền VIP?","introBody":"Không chỉ là bảng cấp bậc, đây là hệ thống tăng trưởng dựa trên trải nghiệm, kết nối nguồn lực và giá trị vị thế.","benefits":[["Hoạt động tạo ra giá trị","Doanh số hợp lệ có thể được quy đổi theo cấp thành hạn mức khách sạn, resort và căn hộ."],["Tiếp cận nguồn lực cao hơn","VIP9 trở lên có thể đăng ký kết nối về chính sách, lưu lượng, công nghệ và vốn."],["Chương trình thưởng cao cấp","Đồng hồ, biệt thự, căn hộ và du lịch quốc tế được mở theo cấp và phê duyệt."]],"matrixTitle":"Ma trận Quyền lợi VIP","matrixSub":"Máy tính hiển thị ma trận đầy đủ; điện thoại tự động chuyển thành thẻ từng cấp dễ đọc.","sections":[["Hoạt động như một tài sản","Doanh số hợp lệ có thể được quy đổi theo cấp thành hạn mức tại khách sạn, resort hoặc căn hộ của tập đoàn. Quyền lợi vật chất đủ điều kiện có thể được yêu cầu theo giai đoạn hoặc thay thế bằng giá trị tương đương theo thỏa thuận chính thức."],["Hỗ trợ nguồn lực VIP9","Thành viên cấp cao có thể gửi nhu cầu và yêu cầu thông tin chính sách, hợp tác ngành, quảng bá, tư vấn kỹ thuật và kết nối vốn. Mọi dịch vụ cần được xét duyệt, đặt lịch và ký thỏa thuận cuối cùng bằng văn bản."],["Kết nối và quyền riêng tư","Một số cấp có thể được tham dự sự kiện cao cấp, khảo sát doanh nghiệp và trao đổi định hướng. Việc kết nối nguồn lực được bảo mật và dữ liệu chỉ dùng trong phạm vi được ủy quyền."]],"otherTitle":"Sản phẩm và dịch vụ khác","otherSub":"Chọn dịch vụ để mở trang thông tin riêng tương ứng.","table":["Cấp VIP","Hoàn trả","Phí","Rương VIP","Đơn giá tối đa","Nạp để nâng cấp","Lượt mời"],"buttons":["Điều khoản & riêng tư","Quên mật khẩu","Hướng dẫn PWA","Nạp USDT","FAQ rút tiền","Lợi thế đại lý"],"disclaimer":"Trang này trình bày lại tài liệu nguồn bạn cung cấp. Quyền lợi, điều kiện, phê duyệt và thực hiện thực tế phụ thuộc vào thỏa thuận cuối cùng của nền tảng và luật địa phương áp dụng."},"id":{"name":"Bahasa Indonesia","heroTitle":"Sistem Hak Istimewa VIP","heroSub":"Ubah aktivitas yang memenuhi syarat menjadi nilai strategis melalui manfaat gaya hidup premium dan sumber daya bisnis.","introTitle":"Mengapa memilih hak istimewa VIP?","introBody":"Lebih dari tabel level, ini adalah sistem pertumbuhan berbasis pengalaman, koneksi sumber daya, dan nilai status.","benefits":[["Aktivitas menjadi nilai","Omzet yang memenuhi syarat dapat dikonversi menurut level menjadi kredit hotel, resor, dan apartemen."],["Akses ke sumber daya tingkat tinggi","VIP9 ke atas dapat mengajukan koneksi kebijakan, trafik, teknologi, dan modal."],["Program hadiah premium","Jam tangan, vila, apartemen, dan perjalanan internasional terbuka sesuai level dan persetujuan."]],"matrixTitle":"Matriks Manfaat VIP","matrixSub":"Desktop menampilkan matriks lengkap; ponsel otomatis mengubahnya menjadi kartu level yang mudah dibaca.","sections":[["Aktivitas sebagai aset","Omzet yang memenuhi syarat dapat dikonversi sesuai level menjadi kredit hotel, resor, atau apartemen grup. Manfaat fisik yang memenuhi syarat dapat diminta secara bertahap atau diganti dengan nilai setara melalui perjanjian resmi."],["Pemberdayaan sumber daya VIP9","Anggota tingkat lanjut dapat mengirim kebutuhan dan meminta informasi kebijakan, kerja sama industri, promosi, konsultasi teknis, dan koneksi modal. Setiap layanan memerlukan peninjauan, penjadwalan, dan perjanjian tertulis final."],["Akses jaringan dan privasi","Level tertentu dapat memperoleh akses ke acara premium, kunjungan bisnis, dan pertukaran terarah. Pencocokan sumber daya bersifat rahasia dan data hanya digunakan dalam lingkup yang diizinkan."]],"otherTitle":"Produk dan layanan lain","otherSub":"Pilih layanan untuk membuka halaman informasinya.","table":["Level VIP","Rebate","Biaya","Peti VIP","Maks. unit","Deposit upgrade","Undangan"],"buttons":["Syarat & privasi","Lupa kata sandi","Panduan PWA","Panduan deposit USDT","FAQ penarikan","Keunggulan agen"],"disclaimer":"Halaman ini menata ulang dokumen sumber yang Anda berikan. Manfaat, ketentuan, persetujuan, dan pelaksanaan aktual tunduk pada perjanjian final platform dan hukum setempat yang berlaku."},"ms":{"name":"Bahasa Melayu","heroTitle":"Sistem Keistimewaan VIP","heroSub":"Tukarkan aktiviti yang layak kepada nilai strategik melalui manfaat gaya hidup premium dan sumber perniagaan.","introTitle":"Mengapa memilih keistimewaan VIP?","introBody":"Lebih daripada jadual tahap, ini ialah sistem pertumbuhan berasaskan pengalaman, hubungan sumber dan nilai status.","benefits":[["Aktiviti menjadi nilai","Pusing ganti yang layak boleh ditukar mengikut tahap kepada kredit hotel, resort dan apartmen."],["Akses sumber tahap tinggi","VIP9 ke atas boleh memohon hubungan dasar, trafik, teknologi dan modal."],["Program ganjaran premium","Jam tangan, vila, apartmen dan perjalanan antarabangsa dibuka mengikut tahap dan kelulusan."]],"matrixTitle":"Matriks Manfaat VIP","matrixSub":"Desktop memaparkan matriks penuh; telefon menukarnya secara automatik kepada kad tahap yang mudah dibaca.","sections":[["Aktiviti sebagai aset","Pusing ganti yang layak boleh ditukar mengikut tahap kepada kredit hotel, resort atau apartmen kumpulan. Manfaat fizikal yang layak boleh dimohon secara berperingkat atau diganti dengan nilai setara melalui perjanjian rasmi."],["Pemerkasaan sumber VIP9","Ahli lanjutan boleh menghantar keperluan dan memohon maklumat dasar, kerjasama industri, promosi, perundingan teknikal serta hubungan modal. Setiap perkhidmatan memerlukan semakan, jadual dan perjanjian bertulis akhir."],["Akses rangkaian dan privasi","Tahap tertentu boleh mendapat akses ke acara premium, lawatan perniagaan dan pertukaran terarah. Padanan sumber adalah sulit dan data hanya digunakan dalam skop yang dibenarkan."]],"otherTitle":"Produk dan perkhidmatan lain","otherSub":"Pilih perkhidmatan untuk membuka halaman maklumat khususnya.","table":["Tahap VIP","Rebat","Yuran","Peti VIP","Maks. unit","Deposit naik taraf","Jemputan"],"buttons":["Terma & privasi","Lupa kata laluan","Panduan PWA","Panduan deposit USDT","FAQ pengeluaran","Kelebihan ejen"],"disclaimer":"Halaman ini menyusun semula dokumen sumber yang anda berikan. Manfaat, syarat, kelulusan dan pelaksanaan sebenar tertakluk pada perjanjian akhir platform dan undang-undang tempatan yang berkenaan."},"ja":{"name":"日本語","heroTitle":"VIP特典システム","heroSub":"適格な利用実績を、上質なライフスタイル特典とビジネス資源による戦略的価値へ変換します。","introTitle":"VIP特典を選ぶ理由","introBody":"単なるランク表ではなく、体験・資源接続・ステータス価値を軸にした成長システムです。","benefits":[["利用実績が価値になる","適格な取引量はランクに応じてホテル、リゾート、アパートメントの利用枠へ転換できます。"],["上位資源へのアクセス","VIP9以上は政策情報、集客、技術、資本連携の申請が可能です。"],["プレミアム報酬プログラム","時計、ヴィラ、アパートメント、海外旅行特典をランクと審査に応じて解放します。"]],"matrixTitle":"VIP特典マトリクス","matrixSub":"PCでは完全な表を表示し、スマートフォンでは読みやすいランクカードへ自動変換します。","sections":[["利用実績を資産へ","適格な取引量は会員ランクに応じてグループのホテル、リゾート、アパートメントの利用枠へ転換できます。対象となる現物特典は、正式契約に基づき段階的な提供または同等価値への置換を申請できます。"],["VIP9専用リソース支援","上位会員は要望を提出し、政策情報、産業連携、プロモーション、技術コンサルティング、資本紹介を申請できます。すべてのサービスは審査、予約、最終書面契約が必要です。"],["ネットワークとプライバシー","一部ランクではプレミアムイベント、企業訪問、目的別交流への参加資格を得られます。資源マッチングは機密手順で行い、会員情報は許可範囲内でのみ利用します。"]],"otherTitle":"その他の製品・サービス","otherSub":"確認したいサービスを選び、専用説明ページを開きます。","table":["VIPランク","還元","手数料","VIPボックス","最高単価","昇格入金","招待人数"],"buttons":["利用規約とプライバシー","パスワード忘れ","モバイルPWAガイド","USDT入金ガイド","出金FAQ","代理店の強み"],"disclaimer":"本ページはご提供いただいた原稿を再構成したものです。実際の特典、条件、審査、提供方法は、プラットフォームの最終契約および適用される現地法に従います。"},"ko":{"name":"한국어","heroTitle":"VIP 특권 시스템","heroSub":"유효 활동을 프리미엄 라이프스타일 혜택과 비즈니스 자원을 통한 전략적 가치로 전환합니다.","introTitle":"왜 VIP 특권을 선택해야 할까요?","introBody":"단순한 등급표가 아니라 경험, 자원 연결, 지위 가치를 중심으로 한 성장 시스템입니다.","benefits":[["활동이 가치가 됩니다","유효 거래량은 등급에 따라 호텔, 리조트, 아파트 이용 한도로 전환될 수 있습니다."],["상위 자원 접근","VIP9 이상은 정책, 트래픽, 기술, 자본 연결 서비스를 신청할 수 있습니다."],["프리미엄 보상 프로그램","시계, 빌라, 아파트, 해외여행 혜택이 등급과 승인에 따라 순차적으로 열립니다."]],"matrixTitle":"VIP 혜택 매트릭스","matrixSub":"PC에서는 전체 표를, 모바일에서는 읽기 쉬운 등급 카드로 자동 전환해 표시합니다.","sections":[["활동을 자산으로","유효 거래량은 회원 등급에 따라 그룹 호텔, 리조트 또는 아파트 이용 한도로 전환될 수 있습니다. 대상 현물 혜택은 공식 계약에 따라 단계별 제공 또는 동등 가치 대체를 신청할 수 있습니다."],["VIP9 자원 지원","상위 회원은 필요한 내용을 제출하고 정책 정보, 산업 협력, 홍보, 기술 자문, 자본 연결을 신청할 수 있습니다. 모든 서비스는 검토, 예약, 최종 서면 계약이 필요합니다."],["네트워크와 개인정보","일부 등급은 프리미엄 행사, 기업 방문, 목적형 교류 자격을 받을 수 있습니다. 자원 매칭은 비밀 절차로 진행되며 회원 정보는 승인 범위에서만 사용됩니다."]],"otherTitle":"기타 제품 및 서비스","otherSub":"확인할 서비스를 선택해 전용 안내 페이지를 엽니다.","table":["VIP 등급","리베이트","수수료","VIP 상자","최고 단가","승급 입금","초대 인원"],"buttons":["약관 및 개인정보","비밀번호 찾기","모바일 PWA 안내","USDT 입금 안내","출금 FAQ","에이전트 장점"],"disclaimer":"이 페이지는 제공된 원문 문서를 재구성한 것입니다. 실제 혜택, 조건, 승인 및 제공 방식은 플랫폼의 최종 계약과 적용되는 현지 법률을 따릅니다."},"fil":{"name":"Filipino","heroTitle":"Sistema ng VIP Privileges","heroSub":"Gawing estratehikong halaga ang kwalipikadong aktibidad sa pamamagitan ng premium lifestyle benefits at business resources.","introTitle":"Bakit piliin ang VIP privileges?","introBody":"Higit pa sa tier table, isa itong growth system na nakabatay sa karanasan, resource connections at status value.","benefits":[["Nagiging halaga ang aktibidad","Maaaring i-convert ang kwalipikadong turnover ayon sa tier bilang credits para sa hotel, resort at apartment."],["Access sa mas mataas na resources","Maaaring mag-apply ang VIP9 pataas para sa policy, traffic, technology at capital connections."],["Premium reward program","Unti-unting nabubuksan ang relo, villa, apartment at international travel benefits ayon sa tier at approval."]],"matrixTitle":"VIP Benefits Matrix","matrixSub":"Makikita sa desktop ang buong matrix; sa mobile ay awtomatikong nagiging malinaw na tier cards.","sections":[["Aktibidad bilang asset","Maaaring i-convert ang kwalipikadong turnover ayon sa membership tier bilang credits sa group hotels, resorts o apartments. Ang kwalipikadong physical benefits ay maaaring hilinging ibigay nang paunti-unti o palitan ng katumbas na halaga sa ilalim ng pormal na kasunduan."],["VIP9 resource support","Maaaring magsumite ng pangangailangan ang advanced members at humiling ng policy information, industry cooperation, promotion, technical consulting at capital introductions. Bawat serbisyo ay nangangailangan ng review, schedule at final written agreement."],["Network access at privacy","Maaaring magkaroon ang piling tiers ng access sa premium events, business visits at targeted exchanges. Kumpidensyal ang resource matching at ginagamit lamang ang member data sa awtorisadong saklaw."]],"otherTitle":"Iba pang produkto at serbisyo","otherSub":"Pumili ng serbisyo upang buksan ang nakalaang information page nito.","table":["VIP Tier","Rebate","Bayad","VIP Chest","Max unit","Upgrade deposit","Invites"],"buttons":["Terms at privacy","Nakalimutang password","Mobile PWA guide","USDT deposit guide","Withdrawal FAQ","Agent advantages"],"disclaimer":"Inaayos ng pahinang ito ang source document na ibinigay mo. Ang aktuwal na benepisyo, kundisyon, approval at fulfillment ay sakop ng final agreement ng platform at ng naaangkop na lokal na batas."}};
+
+</script>
+  <script>
+(() => {
+  const I18N = window.HIGO_TRANSLATIONS || {};
+  const languageSelect = document.getElementById('languageSelect');
+  const rtlLanguages = new Set(['ar', 'fa']);
+  const benefitIcons = ['◇', '↗', '✦'];
+  const NAV_LABELS = {"zh-CN":{"group":"集团业务版图","media":"传媒工具","center":"产品与业务说明中心"},"zh-TW":{"group":"集團業務版圖","media":"傳媒工具","center":"產品與業務說明中心"},"en":{"group":"Group Business Map","media":"Media Tools","center":"Products & Business Center"},"es":{"group":"Mapa de Negocios","media":"Herramientas de Medios","center":"Centro de Productos y Negocios"},"pt":{"group":"Mapa de Negócios","media":"Ferramentas de Mídia","center":"Centro de Produtos e Negócios"},"fr":{"group":"Carte des Activités","media":"Outils Médias","center":"Centre Produits et Activités"},"de":{"group":"Geschäftsübersicht","media":"Medien-Tools","center":"Produkt- und Geschäftszentrum"},"it":{"group":"Mappa Aziendale","media":"Strumenti Media","center":"Centro Prodotti e Business"},"nl":{"group":"Bedrijfskaart","media":"Mediatools","center":"Product- en Bedrijfscentrum"},"pl":{"group":"Mapa Biznesowa","media":"Narzędzia Medialne","center":"Centrum Produktów i Biznesu"},"ru":{"group":"Карта бизнеса","media":"Медиа-инструменты","center":"Центр продуктов и бизнеса"},"uk":{"group":"Карта бізнесу","media":"Медіа-інструменти","center":"Центр продуктів і бізнесу"},"tr":{"group":"Grup İş Haritası","media":"Medya Araçları","center":"Ürün ve İş Merkezi"},"ar":{"group":"خريطة أعمال المجموعة","media":"أدوات الإعلام","center":"مركز المنتجات والأعمال"},"fa":{"group":"نقشه کسب‌وکار گروه","media":"ابزارهای رسانه","center":"مرکز محصولات و کسب‌وکار"},"hi":{"group":"समूह व्यवसाय मानचित्र","media":"मीडिया उपकरण","center":"उत्पाद और व्यवसाय केंद्र"},"bn":{"group":"গ্রুপ ব্যবসা মানচিত্র","media":"মিডিয়া টুলস","center":"পণ্য ও ব্যবসা কেন্দ্র"},"th":{"group":"แผนผังธุรกิจกลุ่ม","media":"เครื่องมือสื่อ","center":"ศูนย์ผลิตภัณฑ์และธุรกิจ"},"vi":{"group":"Bản đồ kinh doanh tập đoàn","media":"Công cụ truyền thông","center":"Trung tâm Sản phẩm và Kinh doanh"},"id":{"group":"Peta Bisnis Grup","media":"Alat Media","center":"Pusat Produk dan Bisnis"},"ms":{"group":"Peta Perniagaan Kumpulan","media":"Alat Media","center":"Pusat Produk dan Perniagaan"},"ja":{"group":"グループ事業マップ","media":"メディアツール","center":"製品・事業案内センター"},"ko":{"group":"그룹 사업 지도","media":"미디어 도구","center":"제품 및 비즈니스 센터"},"fil":{"group":"Mapa ng Negosyo ng Grupo","media":"Media Tools","center":"Sentro ng Produkto at Negosyo"},"tl":{"group":"Mapa ng Negosyo ng Grupo","media":"Media Tools","center":"Sentro ng Produkto at Negosyo"}};
+  const otherTargets = ['terms','password','pwa','usdt','withdrawal','agent'];
+  const otherUrls = {
+    terms: "terms.html",
+    password: "password.html",
+    pwa: "pwa.html",
+    usdt: "usdt.html",
+    withdrawal: "withdrawal.html",
+    agent: "agent.html"
+  };
+
+  const vipRows = [
+    ['VIP0','0','15%','10','500','0','0'],
+    ['VIP1','0.01','14%','20','2,000','600','3'],
+    ['VIP2','0.02','13%','30','10,000','5,000','30'],
+    ['VIP3','0.03','12%','40','30,000','30,000','200'],
+    ['VIP4','0.04','11%','50','100,000','50,000','500'],
+    ['VIP5','0.05','10%','60','300,000','200,000','2,000'],
+    ['VIP6','0.06','9%','600','500,000','600,000','6,000'],
+    ['VIP7','0.07','8%','1,800','1,000,000','1,000,000','18,000'],
+    ['VIP8','0.08','7%','6,000','3,000,000','5,000,000','60,000'],
+    ['VIP9','0.09','6%','25,000','5,000,000','10,000,000','180,000'],
+    ['VIP10','0.10','5%','50,000','10,000,000','28,000,000','600,000'],
+    ['VIP11','0.11','4%','150,000','20,000,000','90,000,000','1,800,000']
+  ];
+
+  function resolveLanguage() {
+    const stored = localStorage.getItem('higo-language');
+    if (stored && I18N[stored]) return stored;
+
+    const candidates = navigator.languages || [navigator.language || 'en'];
+    for (const candidate of candidates) {
+      const normalized = candidate.replace('_', '-');
+      if (I18N[normalized]) return normalized;
+      const base = normalized.split('-')[0];
+      if (base === 'zh') {
+        if (/TW|HK|MO|Hant/i.test(normalized) && I18N['zh-TW']) return 'zh-TW';
+        return 'zh-CN';
+      }
+      if (I18N[base]) return base;
+    }
+    return 'en';
+  }
+
+  function createLanguageOptions() {
+    Object.entries(I18N).forEach(([code, data]) => {
+      const option = document.createElement('option');
+      option.value = code;
+      option.textContent = data.name;
+      languageSelect.appendChild(option);
+    });
+  }
+
+  function text(id, value) {
+    const node = document.getElementById(id);
+    if (node) node.textContent = value;
+  }
+
+  function renderBenefits(data) {
+    const grid = document.getElementById('benefitGrid');
+    grid.innerHTML = '';
+    data.benefits.forEach(([title, body], index) => {
+      const card = document.createElement('article');
+      card.className = 'benefit-card';
+      card.innerHTML = `
+        <span class="benefit-icon" aria-hidden="true">${benefitIcons[index]}</span>
+        <h3></h3><p></p>`;
+      card.querySelector('h3').textContent = title;
+      card.querySelector('p').textContent = body;
+      grid.appendChild(card);
+    });
+  }
+
+  function renderDesktopTable(data) {
+    const head = document.getElementById('vipTableHead');
+    const body = document.getElementById('vipTableBody');
+    head.innerHTML = '';
+    body.innerHTML = '';
+
+    data.table.forEach(label => {
+      const th = document.createElement('th');
+      th.scope = 'col';
+      th.textContent = label;
+      head.appendChild(th);
+    });
+
+    vipRows.forEach(row => {
+      const tr = document.createElement('tr');
+      row.forEach(value => {
+        const td = document.createElement('td');
+        td.textContent = value;
+        tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+  }
+
+  function renderMobileLevels(data, activeIndex = 9) {
+    const picker = document.getElementById('levelPicker');
+    const card = document.getElementById('levelCard');
+    picker.innerHTML = '';
+
+    vipRows.forEach((row, index) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = `level-chip${index === activeIndex ? ' active' : ''}`;
+      button.textContent = row[0];
+      button.addEventListener('click', () => renderMobileLevels(data, index));
+      picker.appendChild(button);
+    });
+
+    const row = vipRows[activeIndex];
+    card.innerHTML = '';
+    const head = document.createElement('div');
+    head.className = 'level-card-head';
+    const h3 = document.createElement('h3');
+    h3.textContent = row[0];
+    const label = document.createElement('span');
+    label.textContent = data.matrixTitle.toUpperCase();
+    head.append(h3, label);
+
+    const stats = document.createElement('div');
+    stats.className = 'level-stats';
+    for (let i = 1; i < row.length; i++) {
+      const stat = document.createElement('div');
+      stat.className = 'level-stat';
+      const small = document.createElement('small');
+      small.textContent = data.table[i];
+      const strong = document.createElement('strong');
+      strong.textContent = row[i];
+      stat.append(small, strong);
+      stats.appendChild(stat);
+    }
+    card.append(head, stats);
+  }
+
+  function renderStories(data) {
+    const section = document.getElementById('storySection');
+    section.innerHTML = '';
+    data.sections.forEach(([title, body], index) => {
+      const article = document.createElement('article');
+      article.className = 'story-card';
+      const kicker = document.createElement('span');
+      kicker.className = 'story-kicker';
+      kicker.textContent = `0${index + 1} · VIP`;
+      const h3 = document.createElement('h3');
+      h3.textContent = title;
+      const p = document.createElement('p');
+      p.textContent = body;
+      article.append(kicker, h3, p);
+      section.appendChild(article);
+    });
+  }
+
+  function renderOtherLinks(data, code) {
+    const grid = document.getElementById('otherGrid');
+    grid.innerHTML = '';
+    const nav = NAV_LABELS[code] || NAV_LABELS.en;
+    const groupLink = document.createElement('a');
+    groupLink.className = 'other-link featured-group';
+    groupLink.href = "group.html";
+    groupLink.innerHTML = '<span></span><b>◆</b>';
+    groupLink.querySelector('span').textContent = nav.group;
+    grid.appendChild(groupLink);
+    const mediaLink = document.createElement('a');
+    mediaLink.className = 'other-link featured-media';
+    mediaLink.href = '../index.html';
+    mediaLink.target = '_blank';
+    mediaLink.rel = 'noopener';
+    mediaLink.innerHTML = '<span></span><b>↗</b>';
+    mediaLink.querySelector('span').textContent = nav.media;
+    grid.appendChild(mediaLink);
+    const centerLink = document.createElement('a');
+    centerLink.className = 'other-link featured-center';
+    centerLink.href = "index.html";
+    centerLink.innerHTML = '<span></span><b>⌂</b>';
+    centerLink.querySelector('span').textContent = nav.center || 'Products & Business Center';
+    grid.appendChild(centerLink);
+    data.buttons.forEach((label, index) => {
+      const link = document.createElement('a');
+      link.className = 'other-link';
+      link.href = otherUrls[otherTargets[index]] || "index.html";
+      const span = document.createElement('span');
+      span.textContent = label;
+      const arrow = document.createElement('b');
+      arrow.textContent = document.documentElement.dir === 'rtl' ? '←' : '→';
+      link.append(span, arrow);
+      grid.appendChild(link);
+    });
+  }
+
+  function applyLanguage(code) {
+    const data = I18N[code] || I18N.en;
+    const base = code.split('-')[0];
+    const dir = rtlLanguages.has(base) ? 'rtl' : 'ltr';
+    const nav = NAV_LABELS[code] || NAV_LABELS.en;
+    text('topGroupLabel', nav.group);
+    text('topMediaLabel', nav.media);
+
+    document.documentElement.lang = code;
+    document.documentElement.dir = dir;
+    document.body.dir = dir;
+    document.title = data.heroTitle;
+    languageSelect.value = code;
+    localStorage.setItem('higo-language', code);
+
+    text('heroTitle', data.heroTitle);
+    text('heroSub', data.heroSub);
+    text('introTitle', data.introTitle);
+    text('introBody', data.introBody);
+    text('matrixTitle', data.matrixTitle);
+    text('matrixSub', data.matrixSub);
+    text('otherTitle', data.otherTitle);
+    text('otherSub', data.otherSub);
+    text('disclaimer', data.disclaimer);
+
+    renderBenefits(data);
+    renderDesktopTable(data);
+    renderMobileLevels(data, 9);
+    renderStories(data);
+    renderOtherLinks(data, code);
+  }
+
+  createLanguageOptions();
+  languageSelect.addEventListener('change', event => applyLanguage(event.target.value));
+  applyLanguage(resolveLanguage());
+})();
+
+</script>
+<script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body>
+</html>

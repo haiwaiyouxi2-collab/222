@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06101b"><title>综合商城与全球供应链</title><link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/sector-pages.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head><body class="sector-page" data-page="commerce"><div class="sector-progress"></div><div class="sector-bg"></div><div class="sector-noise"></div>
+<header class="sector-topbar"><a class="sector-brand" href="group.html"><span class="sector-brand-mark">G</span><span class="sector-brand-copy"><strong>GLOBAL FUN GROUP</strong><small>CORE BUSINESS SECTORS</small></span></a><div class="sector-top-actions top-actions"><a class="sector-quick investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="sector-quick posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a><div class="sector-language language-box"><span>◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div></div></header>
+<main><section class="sector-hero sector-shell"><div><span class="sector-kicker">06 · COMMERCE · SUPPLY CHAIN</span><h1 data-i18n>综合商城与全球供应链<em>把会员、内容、酒店权益、数字服务和全球商品连接为高级消费体验。</em></h1><p data-i18n>承接娱乐流量、传媒内容和会员体系的商业转化，覆盖原创高端生活方式商品、酒店与文旅权益、数字服务、会员消费、跨境供应链和合作伙伴渠道。页面使用原创品牌视觉，不展示或销售仿冒商品。</p><div class="sector-tags"><span data-i18n>高级生活方式</span><span data-i18n>会员权益</span><span data-i18n>数字服务</span><span data-i18n>全球供应链</span></div><div class="sector-cta-row"><a class="sector-cta primary" href="#collections"><span data-i18n>浏览精选系列</span><b>↓</b></a><a class="sector-cta ice" href="#supply"><span data-i18n>查看供应链演示</span><b>→</b></a></div></div><div class="commerce-hero-stage"><div class="commerce-ring"></div><div class="commerce-ring r2"></div><div class="commerce-product"></div><div class="commerce-pedestal"></div><div class="hero-stage-caption"><div><strong data-i18n>GLOBAL FUN · PRIVATE COLLECTION</strong><span data-i18n>原创高级商城视觉演示，不使用未经授权的奢侈品牌标识。</span></div><b>06</b></div></div></section>
+<section class="sector-section sector-shell"><div class="metric-grid"><div class="metric"><strong data-counter="6">0</strong><span data-i18n>商品与权益类别</span></div><div class="metric"><strong data-counter="4">0</strong><span data-i18n>全球供应链节点</span></div><div class="metric"><strong data-counter="3">0</strong><span data-i18n>会员消费场景</span></div><div class="metric"><strong data-counter="0" data-suffix=" 仿冒品牌">0</strong><span data-i18n>坚持原创与授权商品</span></div></div></section>
+<section id="collections" class="sector-section sector-shell"><div class="sector-section-head"><div><small>01 · PRIVATE COLLECTION</small><h2 data-i18n>原创高端生活方式精选</h2></div><p data-i18n>以原创品牌和授权合作为原则，将实体商品、酒店权益、艺术内容和数字服务放入统一会员消费场景。</p></div><div class="product-grid"><article class="product-card"><img src="https://images.unsplash.com/photo-1534239001-60d764617f2e?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1000" alt="Watch"><div class="product-copy"><small>TIMEPIECE · 01</small><h3 data-i18n>原创机械美学腕表</h3><p data-i18n>以原创设计、材质故事和会员定制服务构建高端时间产品。</p><div class="product-price"><span data-i18n>会员专属演示</span><b>PRIVATE</b></div></div></article><article class="product-card"><img src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1000" alt="Jewelry"><div class="product-copy"><small>JEWELRY · 02</small><h3 data-i18n>珠宝与艺术配饰</h3><p data-i18n>强调来源、材质、设计和鉴定信息，支持礼赠与会员场景。</p><div class="product-price"><span data-i18n>授权合作演示</span><b>CURATED</b></div></div></article><article class="product-card"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&amp;fit=crop&amp;fm=jpg&amp;q=80&amp;w=1000" alt="Hotel"><div class="product-copy"><small>HOSPITALITY · 03</small><h3 data-i18n>酒店与度假权益</h3><p data-i18n>客房、餐饮、康养、活动和目的地体验可组合为会员权益包。</p><div class="product-price"><span data-i18n>合作权益演示</span><b>EXPERIENCE</b></div></div></article><article class="product-card"><div style="height:230px;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(117,216,255,.25),transparent 28%),linear-gradient(145deg,#14283e,#050b12)"><div style="width:118px;height:118px;border:1px solid rgba(117,216,255,.3);border-radius:32px;display:grid;place-items:center;color:#8fe5ff;font-size:46px;box-shadow:inset 0 0 35px rgba(117,216,255,.12)">AI</div></div><div class="product-copy"><small>DIGITAL · 04</small><h3 data-i18n>数字产品与内容服务</h3><p data-i18n>音乐、数字人、品牌内容、会员工具和专业服务权益。</p><div class="product-price"><span data-i18n>在线交付演示</span><b>DIGITAL</b></div></div></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>02 · MEMBER COMMERCE</small><h2 data-i18n>会员消费与跨业务权益连接</h2></div><p data-i18n>将商城与娱乐、传媒、酒店和合作伙伴体系连接，让消费不只是商品交易，也可以是服务、内容和体验的组合。</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n>会员精选商城</h3><p data-i18n>根据会员等级、兴趣和活动提供差异化商品、权益与服务组合。</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n>内容种草与直播转化</h3><p data-i18n>通过音乐、数字人、短视频和品牌内容连接商品故事与消费场景。</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n>酒店与线下权益</h3><p data-i18n>将客房、餐饮、活动、康养和目的地体验纳入会员兑换与购买。</p></article><article class="feature-card"><span class="feature-number">04</span><h3 data-i18n>数字产品并行</h3><p data-i18n>音乐内容、数字人服务、营销工具和在线权益支持即时交付。</p></article><article class="feature-card"><span class="feature-number">05</span><h3 data-i18n>合作品牌专区</h3><p data-i18n>为经过授权与审核的合作品牌提供独立内容、会员活动和渠道入口。</p></article><article class="feature-card"><span class="feature-number">06</span><h3 data-i18n>售后与服务履约</h3><p data-i18n>统一订单、物流、权益核销、客服、退换和服务记录。</p></article></div></section>
+<section id="supply" class="sector-section sector-shell"><div class="sector-section-head"><div><small>03 · GLOBAL SUPPLY CHAIN</small><h2 data-i18n>全球供应链与履约路径演示</h2></div><p data-i18n>从品牌与供应商准入，到订单、仓储、跨境物流、交付和售后，建立可追踪的商品与权益履约链路。</p></div><div class="supply-chain"><article class="supply-node"><b>STEP 01</b><h3 data-i18n>品牌与供应商准入</h3><p data-i18n>核验主体、授权、商品来源、质量标准与合规材料。</p></article><article class="supply-node"><b>STEP 02</b><h3 data-i18n>商品与权益上架</h3><p data-i18n>建立内容、价格、库存、服务边界和会员规则。</p></article><article class="supply-node"><b>STEP 03</b><h3 data-i18n>订单与支付连接</h3><p data-i18n>生成订单并连接合规支付、对账和风险控制。</p></article><article class="supply-node"><b>STEP 04</b><h3 data-i18n>仓储与跨境物流</h3><p data-i18n>管理库存、包裹、清关、运输和交付状态。</p></article><article class="supply-node"><b>STEP 05</b><h3 data-i18n>售后与会员服务</h3><p data-i18n>处理退换、维修、权益核销、客服和满意度记录。</p></article></div></section>
+<section class="sector-section sector-shell"><div class="two-col"><div class="glass-panel"><h3 data-i18n>物流控制台（模拟）</h3><div class="mock-table"><div class="mock-row head"><span data-i18n>订单</span><span data-i18n>线路</span><span data-i18n>状态</span><span data-i18n>节点</span></div><div class="mock-row"><span>GF-240601</span><span>BKK → SIN</span><span class="state-ok" data-i18n>运输中</span><span>06 / 08</span></div><div class="mock-row"><span>GF-240602</span><span>HKG → LON</span><span class="state-pending" data-i18n>清关中</span><span>04 / 08</span></div><div class="mock-row"><span>GF-240603</span><span>DXB → BKK</span><span class="state-ok" data-i18n>已交付</span><span>08 / 08</span></div></div></div><div class="glass-panel"><h3 data-i18n>合作原则</h3><div class="feature-grid" style="grid-template-columns:1fr"><article class="feature-card"><span class="feature-number">AUTH</span><h3 data-i18n>授权与来源透明</h3><p data-i18n>合作商品必须具备合法来源、授权或可验证供应链材料。</p></article><article class="feature-card"><span class="feature-number">QC</span><h3 data-i18n>质量与履约标准</h3><p data-i18n>按照品类建立质量、包装、物流、退换和售后标准。</p></article></div></div></div></section>
+<section class="sector-section sector-shell"><div class="disclaimer"><strong data-i18n>商城合规说明：</strong><span data-i18n> 页面为原创商城和供应链体验演示，不代表图中商品正在销售。正式业务不得使用未经授权的品牌名称、标识、图片或设计，不得销售仿冒商品；商品、价格、库存、物流、税费、退换和服务权益均以实际合作协议、平台规则和目标地区法规为准。</span></div></section></main><section class="sector-other sector-shell"><div class="sector-other-head"><div><small>GLOBAL BUSINESS DIRECTORY</small><h2 data-i18n>其他产品与业务说明</h2></div><p data-i18n>选择其他说明页面，所有页面共用同一套语言系统、音乐播放器与电脑、手机响应式设计。</p></div><nav class="other-grid">
+<a class="other-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a>
+<a class="other-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a>
+<a class="other-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a>
+<a class="other-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a>
+<a class="other-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a>
+<a class="other-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a>
+<a class="other-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a>
+<a class="other-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a>
+<a class="other-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a>
+<a class="other-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a>
+<a class="other-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a>
+<a class="other-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a>
+<a class="other-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a>
+<a class="other-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav></section>
+<footer class="sector-footer sector-shell"><div class="sector-footer-line"></div><p data-i18n>商城页面为原创视觉与供应链流程演示，不使用未经授权的奢侈品牌标识，不销售仿冒商品。</p><span>GLOBAL FUN GROUP · CORE BUSINESS SECTOR</span></footer><div id="translateToast" class="translate-toast"></div><script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/sector-pages.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body></html>

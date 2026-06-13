@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#03101e"><title>功能预告</title><link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><style>
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020812;color:#f4f7fb;font-family:Inter,"PingFang SC","Microsoft YaHei",Arial,sans-serif}body{background:radial-gradient(circle at 18% 12%,rgba(30,131,198,.2),transparent 30%),radial-gradient(circle at 86% 80%,rgba(213,164,58,.15),transparent 27%),linear-gradient(145deg,#02070e,#061827 54%,#02070e);padding:20px}.shell{width:min(960px,100%);margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(3,12,22,.76);backdrop-filter:blur(20px)}.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;border:1px solid rgba(232,199,119,.45);color:#e8c777}.top-actions{display:flex}.language-box{display:flex;align-items:center;padding:5px 8px;border:1px solid rgba(255,255,255,.09);border-radius:13px}.language-select{color:#fff;background:transparent;border:0;outline:0}.language-select option{color:#07121c}.hero{min-height:72vh;display:grid;place-items:center;text-align:center}.card{width:min(760px,100%);padding:clamp(30px,7vw,74px);border:1px solid rgba(232,199,119,.25);border-radius:30px;background:linear-gradient(145deg,rgba(18,48,76,.84),rgba(3,15,26,.92));box-shadow:0 35px 100px rgba(0,0,0,.45)}.kicker{color:#75d8ff;letter-spacing:.16em;font-size:12px}.card h1{margin:22px 0 15px;font-size:clamp(38px,7vw,72px);line-height:1.05;background:linear-gradient(#fff,#b9d0e1);-webkit-background-clip:text;color:transparent}.card p{margin:0 auto;color:#aabaca;font-size:17px;line-height:1.8}.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:28px}.actions a{padding:13px 17px;border:1px solid rgba(232,199,119,.38);border-radius:14px;color:#ffe29a;text-decoration:none;background:rgba(232,199,119,.08)}@media(max-width:560px){body{padding:10px}.brand-copy{display:none}.card{border-radius:22px}.card p{font-size:14px}}
+</style><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head><body data-page="future"><header class="topbar shell"><a class="brand" href="group.html"><span class="brand-mark">G</span><span class="brand-copy">GLOBAL FUN GROUP</span></a><div class="top-actions"><a class="quick-link investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="quick-link posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a><div class="language-box"><span>◎</span><select id="languageSelect" class="language-select"></select></div></div></header><main class="hero shell"><section class="card"><span class="kicker">COMING SOON</span><h1 data-i18n>功能预告</h1><p data-i18n>该板块的正式高级演示页面将在下一阶段制作。入口已经提前接入全部现有页面，后续只需替换本页内容，不需要再次修改旧页面导航。</p><div class="actions"><a href="group.html" data-i18n>返回集团官网</a><a href="index.html" data-i18n>产品与业务说明中心</a></div></section></main><div id="translateToast" class="translate-toast"></div><script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body></html>

@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#06101b"><title>金融科技与资产协同</title><link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/sector-pages.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head><body class="sector-page" data-page="fintech"><div class="sector-progress"></div><div class="sector-bg"></div><div class="sector-noise"></div>
+<header class="sector-topbar"><a class="sector-brand" href="group.html"><span class="sector-brand-mark">G</span><span class="sector-brand-copy"><strong>GLOBAL FUN GROUP</strong><small>CORE BUSINESS SECTORS</small></span></a><div class="sector-top-actions top-actions"><a class="sector-quick investment-entry" href="investment.html"><i>◇</i><span data-i18n>投资演示</span></a><a class="sector-quick posters-entry" href="posters.html"><i>▦</i><span data-i18n>素材库</span></a><div class="sector-language language-box"><span>◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div></div></header>
+<main><section class="sector-hero sector-shell"><div><span class="sector-kicker">05 · FINTECH · CAPITAL SERVICES</span><h1 data-i18n>金融科技与资产协同<em>连接支付、结算、产业项目和跨业务数据，但不替代受监管金融机构。</em></h1><p data-i18n>围绕全球支付连接、跨境结算效率、房产付款计划、数字化资产管理演示、区块链市场信息和产业项目协同，展示集团多业务之间的资金与资源连接方式。所有账户、金额、行情和进度均为模拟数据。</p><div class="sector-tags"><span data-i18n>全球支付</span><span data-i18n>跨境结算</span><span data-i18n>房产付款计划</span><span data-i18n>数字资产演示</span></div><div class="sector-cta-row"><a class="sector-cta primary" href="#platform"><span data-i18n>进入演示控制台</span><b>↓</b></a><a class="sector-cta ice" href="#compliance"><span data-i18n>查看合规说明</span><b>→</b></a></div></div><div class="fintech-dashboard"><span class="fintech-ribbon" data-i18n>演示界面 · 模拟数据 · 不提供真实交易</span><div class="fintech-grid"><div><div class="wallet-card"><small data-i18n>集团跨业务结算总览（模拟）</small><div class="wallet-balance">$ 12,840,560.00</div><p data-i18n>多币种余额、项目预算、应收应付和结算状态的统一演示。</p></div><div class="payment-map"><div class="orbit"></div><div class="orbit o2"></div><div class="hub">GF</div><i></i><i></i><i></i></div></div><div class="currency-list"><div class="currency"><b>USD</b><span>+2.4%</span></div><div class="currency"><b>EUR</b><span>+0.8%</span></div><div class="currency"><b>THB</b><span>+1.2%</span></div><div class="currency"><b>USDT</b><span>DEMO</span></div><div class="currency"><b>PROPERTY</b><span data-i18n>付款计划</span></div></div></div><div class="mock-table"><div class="mock-row head"><span data-i18n>业务场景</span><span data-i18n>币种</span><span data-i18n>状态</span><span data-i18n>金额</span></div><div class="mock-row"><span data-i18n>酒店项目结算</span><span>USD</span><span class="state-ok" data-i18n>已完成</span><span>$ 420,000</span></div><div class="mock-row"><span data-i18n>商城供应链付款</span><span>EUR</span><span class="state-pending" data-i18n>处理中</span><span>€ 86,400</span></div><div class="mock-row"><span data-i18n>房产分期计划</span><span>THB</span><span class="state-ok" data-i18n>按期</span><span>฿ 3,200,000</span></div></div></div></section>
+<section class="sector-section sector-shell"><div class="metric-grid"><div class="metric"><strong data-counter="5">0</strong><span data-i18n>支付与结算场景</span></div><div class="metric"><strong data-counter="4">0</strong><span data-i18n>资产协同模块</span></div><div class="metric"><strong data-counter="0" data-suffix=" 真实交易">0</strong><span data-i18n>当前页面仅为演示</span></div><div class="metric"><strong data-counter="100" data-suffix="%">0</strong><span data-i18n>金融业务依法合规开展</span></div></div></section>
+<section id="platform" class="sector-section sector-shell"><div class="sector-section-head"><div><small>01 · PAYMENT CONNECTION</small><h2 data-i18n>全球支付与跨业务结算连接</h2></div><p data-i18n>通过受监管服务商和合规接口，连接不同业务的收款、付款、对账、退款和财务数据，不在本页面提供真实账户或交易服务。</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n>多币种支付连接</h3><p data-i18n>为酒店、商城、会员服务和合作项目展示多币种收付款接口与支付状态管理。</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n>跨境结算与对账</h3><p data-i18n>整合订单、费用、汇率、服务商账单和财务记录，形成可追踪的结算链路。</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n>跨业务资金数据</h3><p data-i18n>连接商城、酒店、会员、内容和合作伙伴数据，为经营分析提供统一口径。</p></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>02 · PROPERTY PAYMENT PLAN</small><h2 data-i18n>房产付款与项目资金计划演示</h2></div><p data-i18n>展示合同节点、首付款、分期、里程碑付款、交付和审计材料的数字化管理方式，不提供贷款或按揭审批。</p></div><div class="timeline"><article class="timeline-card"><small>MILESTONE 01</small><h3 data-i18n>项目与合同核验</h3><p data-i18n>核对主体、权属、合同、许可、付款条件和退款规则。</p></article><article class="timeline-card"><small>MILESTONE 02</small><h3 data-i18n>付款计划配置</h3><p data-i18n>按合同设置定金、首付款、工程节点和交付付款计划。</p></article><article class="timeline-card"><small>MILESTONE 03</small><h3 data-i18n>资金状态与凭证</h3><p data-i18n>记录付款状态、服务商回执、发票和审批流程。</p></article><article class="timeline-card"><small>MILESTONE 04</small><h3 data-i18n>交付与审计归档</h3><p data-i18n>将交付文件、验收记录、产权材料和审计信息统一归档。</p></article></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>03 · DIGITAL ASSET DEMO</small><h2 data-i18n>数字资产与区块链市场演示</h2></div><p data-i18n>用于展示市场信息、钱包连接状态、链上凭证和风险提示的界面方向；不在本页面提供撮合、交易、托管或收益产品。</p></div><div class="two-col"><div class="glass-panel"><h3 data-i18n>市场信息看板（模拟）</h3><div class="mock-table"><div class="mock-row head"><span data-i18n>资产</span><span data-i18n>参考价</span><span data-i18n>变化</span><span data-i18n>状态</span></div><div class="mock-row"><span>BTC</span><span>$ 68,420</span><span class="state-ok">+1.8%</span><span>DEMO</span></div><div class="mock-row"><span>ETH</span><span>$ 3,560</span><span class="state-ok">+0.9%</span><span>DEMO</span></div><div class="mock-row"><span>USDT</span><span>$ 1.00</span><span>0.0%</span><span>DEMO</span></div></div></div><div class="glass-panel"><h3 data-i18n>可展示的合规能力</h3><div class="feature-grid" style="grid-template-columns:1fr"><article class="feature-card"><span class="feature-number">KYC</span><h3 data-i18n>身份与风险分级</h3><p data-i18n>根据服务商和属地要求连接身份验证、制裁筛查与风险评级流程。</p></article><article class="feature-card"><span class="feature-number">AML</span><h3 data-i18n>交易监控与审计</h3><p data-i18n>展示异常规则、人工复核、记录留存和监管报告接口方向。</p></article></div></div></div></section>
+<section class="sector-section sector-shell"><div class="sector-section-head"><div><small>04 · INDUSTRIAL CAPITAL SERVICES</small><h2 data-i18n>产业项目合作与资源协同</h2></div><p data-i18n>为实体项目展示信息披露、材料管理、合作方匹配、预算进度和投后运营数据连接；任何融资或投资活动必须由适格主体依法开展。</p></div><div class="feature-grid"><article class="feature-card"><span class="feature-number">01</span><h3 data-i18n>项目资料室</h3><p data-i18n>统一管理项目介绍、权属、许可、合同、预算和运营材料。</p></article><article class="feature-card"><span class="feature-number">02</span><h3 data-i18n>合作方与资源撮合</h3><p data-i18n>连接产业方、运营方、技术方、服务商和专业顾问。</p></article><article class="feature-card"><span class="feature-number">03</span><h3 data-i18n>经营与资金进度</h3><p data-i18n>用项目节点、预算执行和运营数据支持透明协同。</p></article></div></section>
+<section id="compliance" class="sector-section sector-shell"><div class="disclaimer"><strong data-i18n>金融合规声明：</strong><span data-i18n> 本页面为产品设计与业务协同演示，所有金额、账户、行情、收益、付款状态和资产数据均为模拟数据；不提供真实交易、存款、贷款、按揭审批、证券、基金、数字资产交易或托管服务，不构成投资、融资、信贷或收益承诺。涉及支付、金融、数字资产和资本服务时，必须由具备相应资质的主体依照牌照、合同和属地法规开展。</span></div></section></main><section class="sector-other sector-shell"><div class="sector-other-head"><div><small>GLOBAL BUSINESS DIRECTORY</small><h2 data-i18n>其他产品与业务说明</h2></div><p data-i18n>选择其他说明页面，所有页面共用同一套语言系统、音乐播放器与电脑、手机响应式设计。</p></div><nav class="other-grid">
+<a class="other-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a>
+<a class="other-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a>
+<a class="other-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a>
+<a class="other-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a>
+<a class="other-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a>
+<a class="other-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a>
+<a class="other-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a>
+<a class="other-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a>
+<a class="other-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a>
+<a class="other-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a>
+<a class="other-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a>
+<a class="other-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a>
+<a class="other-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a>
+<a class="other-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a><a class="other-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="other-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav></section>
+<footer class="sector-footer sector-shell"><div class="sector-footer-line"></div><p data-i18n>本页面全部账户、金额、行情和状态均为模拟数据，不提供真实金融交易或投资服务。</p><span>GLOBAL FUN GROUP · CORE BUSINESS SECTOR</span></footer><div id="translateToast" class="translate-toast"></div><script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/sector-pages.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body></html>

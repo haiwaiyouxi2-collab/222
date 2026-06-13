@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05070b">
+<meta http-equiv="Cache-Control" content="no-store,max-age=0">
+<title>官方宣传素材库</title>
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260612">
+<link rel="stylesheet" href="https://xy6888.cfd/static/posters/poster.css?v=20260612-v21">
+<link rel="stylesheet" href="https://xy6888.cfd/static/posters/cloud-player.css?v=20260611-v19">
+
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head>
+<body class="iv-page" data-page="posters"
+      data-agent="1"
+      data-approved="1">
+
+<header class="iv-top">
+  <a class="iv-brand" href="index.html" aria-label="返回产品与业务说明中心">
+    <span class="iv-mark">G</span>
+    <span class="iv-brand-copy">
+      <b>OFFICIAL MEDIA LIBRARY</b>
+      <span>POSTER · BRAND · DOWNLOAD</span>
+    </span>
+  </a>
+
+  <nav class="iv-actions" aria-label="快捷导航">
+    <a class="iv-quick" href="investment.html">
+      <i>◇</i><span class="desktop-label" data-i18n>投资收益中心</span><small class="mobile-label">投资</small>
+    </a>
+    <a class="iv-quick" href="cooperation.html">
+      <i>◆</i><span class="desktop-label" data-i18n>合作报价</span><small class="mobile-label">报价</small>
+    </a>
+    <a class="iv-quick" href="index.html">
+      <i>⌂</i><span class="desktop-label" data-i18n>业务说明中心</span><small class="mobile-label">中心</small>
+    </a>
+    <div class="language-box">
+      <span>◎</span>
+      <select id="languageSelect" class="language-select" aria-label="Language"></select>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="iv-hero iv-shell poster-hero">
+  <div class="hero-copy">
+    <span class="iv-kicker">OFFICIAL POSTER · MEDIA ASSETS</span>
+    <h1 data-i18n>官方宣传<em data-i18n>素材库</em></h1>
+    <p data-i18n>统一管理宣传推广、价格收益和代理专属海报，支持分类浏览、高清原图查看与手机端快速下载。</p>
+    <div class="iv-tags">
+      <span data-i18n>60 张素材</span>
+      <span data-i18n>高清原图</span>
+      <span data-i18n>分类浏览</span>
+      <span data-i18n>代理权限</span>
+    </div>
+    <div class="poster-mobile-stats" aria-label="素材数量">
+      <span><b>60</b><small>全部素材</small></span>
+      <span><b>20</b><small>宣传推广</small></span>
+      <span><b>20</b><small>价格收益</small></span>
+      <span><b>20</b><small>代理专属</small></span>
+    </div>
+  </div>
+
+  <div class="iv-hero-card" aria-label="素材数量概览">
+    <div class="iv-orbit"></div>
+    <div class="iv-orbit o2"></div>
+    <div class="iv-core"><div><b>60</b><small>POSTER ASSETS</small></div></div>
+    <div class="iv-mini m1"><b>20</b><span data-i18n>宣传推广</span></div>
+    <div class="iv-mini m2"><b>20</b><span data-i18n>价格收益</span></div>
+    <div class="iv-mini m3"><b>20</b><span data-i18n>代理专属</span></div>
+    <div class="iv-mini m4"><b>HD</b><span data-i18n>高清原图</span></div>
+  </div>
+</section>
+
+<section class="iv-shell poster-main">
+  <div class="iv-alert">
+    <strong data-i18n>素材使用提醒：</strong>
+    <span data-i18n>下载和发布前，请确认图片授权范围、宣传文字真实性以及目标地区的广告规则。</span>
+  </div>
+
+  <div class="poster-quote-strip">
+    <div>
+      <small>GLOBAL MUSIC DIGITAL HUMAN IP</small>
+      <h3 data-i18n>全球音乐数字人 IP 官方合作报价</h3>
+      <p data-i18n>查看体验试用、年度授权和战略合作等级。</p>
+    </div>
+    <a href="cooperation.html">
+      <span data-i18n>查看合作报价</span><b>→</b>
+    </a>
+  </div>
+
+  <!-- 仅在地址追加 ?permission_preview=1 时显示，用于管理员检查权限界面 -->
+  <div id="posterPermissionPreview" class="poster-permission-preview" hidden>
+    <strong data-i18n>权限效果预览</strong>
+    <select id="posterRolePreview">
+      <option value="admin">管理员／全部开放</option>
+      <option value="agent">认证代理</option>
+      <option value="user">普通用户</option>
+    </select>
+  </div>
+
+  <div class="poster-tabs-wrap">
+    <div class="poster-tabs" role="tablist" aria-label="海报分类">
+      <button class="poster-tab" data-poster-tab="promotion" type="button">
+        <span data-i18n>宣传推广海报</span><b>20</b>
+      </button>
+      <button class="poster-tab" data-poster-tab="returns" type="button">
+        <span data-i18n>价格收益海报</span><b>20</b>
+      </button>
+      <button class="poster-tab" data-poster-tab="agent" type="button">
+        <span data-i18n>代理专属海报</span><b>20</b>
+      </button>
+    </div>
+  </div>
+
+  <div class="poster-toolbar">
+    <p class="poster-note">
+      <span data-i18n>当前分类：</span>
+      <strong id="posterCategoryName">—</strong>
+      <span class="poster-divider">·</span>
+      <span data-i18n>共</span>
+      <strong id="posterCount" class="poster-count">0</strong>
+      <span data-i18n>张</span>
+    </p>
+    <p class="poster-visible">
+      <span data-i18n>已显示</span>
+      <b id="posterVisibleCount">0</b>
+    </p>
+  </div>
+
+  <div id="posterLock" class="poster-lock" role="status"></div>
+  <div id="posterGrid" class="poster-grid"></div>
+
+  <div class="poster-load-wrap">
+    <button id="posterLoadMore" class="poster-load-more" type="button" hidden>
+      <span data-i18n>加载更多海报</span><b>↓</b>
+    </button>
+  </div>
+</section>
+
+<section class="iv-section iv-shell related-section">
+  <div class="iv-head">
+    <div>
+      <small>RELATED BUSINESS</small>
+      <h2 data-i18n>相关业务入口</h2>
+    </div>
+    <p data-i18n>继续查看投资收益中心、官方合作报价和全部产品与业务说明。</p>
+  </div>
+  <nav class="other-grid">
+    <a class="other-link" href="investment.html">
+      <span data-i18n>投资收益中心</span><b>→</b>
+    </a>
+    <a class="other-link" href="cooperation.html">
+      <span data-i18n>音乐数字人 IP 官方合作</span><b>→</b>
+    </a>
+    <a class="other-link" href="index.html">
+      <span data-i18n>产品与业务说明中心</span><b>⌂</b>
+    </a>
+  </nav>
+</section>
+</main>
+
+<footer class="iv-footer iv-shell">
+  <span>GLOBAL FUN GROUP</span>
+  <span>OFFICIAL MEDIA LIBRARY</span>
+</footer>
+
+<script src="https://xy6888.cfd/static/posters/permission-preview.js?v=20260612-v20"></script>
+<script src="https://xy6888.cfd/static/posters/poster-library.js?v=20260612-v20"></script>
+<script src="https://xy6888.cfd/static/business/business-common.js?v=20260612"></script>
+<script src="https://xy6888.cfd/static/posters/cloud-player.js?v=20260611-v19"></script>
+</body>
+</html>

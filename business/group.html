@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-CN" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#02060c">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<title>集团官网｜集团业务版图｜GLOBAL FUN GROUP</title>
+<style>
+:root {
+  --bg:#01050a;
+  --bg2:#06131f;
+  --panel:rgba(6,20,34,.78);
+  --panel2:rgba(10,31,50,.88);
+  --gold:#f1cf78;
+  --gold2:#a87926;
+  --ice:#66d7ff;
+  --blue:#247ec0;
+  --text:#f4f8fc;
+  --muted:#91a8bc;
+  --line:rgba(241,207,120,.24);
+  --line2:rgba(102,215,255,.18);
+  --shadow:0 32px 100px rgba(0,0,0,.5);
+  --shell:min(1240px,calc(100% - 40px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--text);font-family:Inter,"SF Pro Display","Segoe UI","PingFang SC","Microsoft YaHei",Arial,sans-serif;background:
+radial-gradient(circle at 9% 8%,rgba(27,137,209,.18),transparent 28%),
+radial-gradient(circle at 91% 3%,rgba(214,160,50,.16),transparent 24%),
+radial-gradient(circle at 52% 82%,rgba(28,91,146,.13),transparent 34%),
+linear-gradient(145deg,#010409 0%,#05121e 48%,#010409 100%);overflow-x:hidden}
+body[dir="rtl"]{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+.shell{width:var(--shell);margin-inline:auto;position:relative;z-index:2}
+.progress{position:fixed;top:0;left:0;z-index:100;height:2px;width:0;background:linear-gradient(90deg,var(--ice),var(--gold));box-shadow:0 0 18px var(--ice)}
+.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.2'/%3E%3C/svg%3E")}
+.aurora{position:fixed;border-radius:50%;filter:blur(120px);pointer-events:none;z-index:0}.a1{width:470px;height:470px;left:-220px;top:14%;background:rgba(28,132,199,.17)}.a2{width:420px;height:420px;right:-180px;bottom:2%;background:rgba(205,145,38,.14)}
+.topbar{position:sticky;top:10px;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(1290px,calc(100% - 24px));margin:10px auto 0;padding:10px 12px 10px 14px;border:1px solid rgba(255,255,255,.08);border-bottom-color:var(--line);border-radius:18px;background:rgba(2,10,18,.76);backdrop-filter:blur(24px);box-shadow:0 18px 50px rgba(0,0,0,.26)}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}.brand-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;border:1px solid rgba(241,207,120,.48);background:linear-gradient(145deg,rgba(241,207,120,.2),rgba(102,215,255,.08));color:var(--gold);font-weight:900;font-size:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}.brand-copy{display:flex;flex-direction:column;line-height:1.04}.brand-copy strong{font-size:13px;letter-spacing:.16em}.brand-copy small{margin-top:5px;color:#788da3;font-size:8px;letter-spacing:.18em}
+.top-actions{display:flex;align-items:center;gap:8px}.home-link{display:inline-flex;align-items:center;gap:8px;padding:11px 13px;border:1px solid rgba(255,255,255,.08);border-radius:13px;background:rgba(255,255,255,.04);color:#c8d5e1;font-size:12px}.home-link b{color:var(--gold)}
+.language-box{display:flex;align-items:center;gap:7px;min-width:0;padding:4px 7px 4px 9px;border:1px solid rgba(255,255,255,.09);border-radius:13px;background:rgba(255,255,255,.04)}.language-box .globe{color:var(--gold)}.language-select{max-width:170px;color:var(--text);border:0;outline:0;background:transparent;padding:8px 24px 8px 2px;cursor:pointer}.language-select option{color:#07121c;background:#eef4f7}
+.hero{display:grid;grid-template-columns:minmax(0,1.17fr) minmax(320px,.83fr);gap:50px;align-items:center;min-height:720px;padding:82px 0 58px}.eyebrow{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:11px;letter-spacing:.24em}.eyebrow:before{content:"";width:40px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}.hero h1{margin:25px 0 18px;max-width:950px;font-size:clamp(48px,7.2vw,96px);line-height:.98;letter-spacing:-.055em;text-wrap:balance;background:linear-gradient(180deg,#fff 4%,#e8f4fb 44%,#91b3cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent}.hero h1 em{display:block;margin-top:13px;color:var(--gold);font-style:normal;font-size:.37em;letter-spacing:.18em;line-height:1.3;background:none;-webkit-text-fill-color:initial}.hero p{max-width:840px;margin:0;color:#c0ceda;font-size:clamp(17px,2vw,22px);line-height:1.85}.hero strong{color:#fff}.hero-tags{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}.hero-tags span{padding:10px 13px;border:1px solid rgba(255,255,255,.08);border-top-color:rgba(241,207,120,.28);border-radius:999px;background:rgba(255,255,255,.035);color:#b9c8d5;font-size:11px;letter-spacing:.08em}
+.cta-row{display:flex;flex-wrap:wrap;gap:11px;margin-top:30px}.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:13px 18px;border-radius:14px;font-weight:900;font-size:13px}.cta.primary{border:1px solid rgba(241,207,120,.58);background:linear-gradient(135deg,#f4dc96,#aa7826);color:#07111a;box-shadow:0 18px 38px rgba(183,132,38,.2)}.cta.secondary{border:1px solid rgba(102,215,255,.25);background:rgba(102,215,255,.07);color:#d7f4ff}.cta:hover{transform:translateY(-2px)}
+.core-visual{position:relative;display:grid;place-items:center;aspect-ratio:1;max-width:440px;margin:auto}.ring{position:absolute;border-radius:50%;border:1px solid rgba(241,207,120,.22)}.r1{inset:2%;animation:spin 26s linear infinite}.r2{inset:17%;border-color:rgba(102,215,255,.24);animation:spinr 19s linear infinite}.r3{inset:34%;border-style:dashed;animation:spin 14s linear infinite}.core{position:relative;display:grid;place-items:center;width:190px;height:190px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:radial-gradient(circle at 34% 25%,rgba(255,255,255,.2),transparent 28%),linear-gradient(145deg,rgba(241,207,120,.2),rgba(3,18,31,.96));box-shadow:inset 0 0 44px rgba(241,207,120,.12),0 40px 100px rgba(0,0,0,.48)}.core b{color:var(--gold);font-size:64px;font-weight:200;line-height:1}.core small{margin-top:8px;color:#9cb0c4;font-size:9px;letter-spacing:.18em}.node{position:absolute;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:1px solid rgba(255,255,255,.12);background:rgba(6,23,38,.94);color:#dce7f0;font-size:9px;letter-spacing:.06em;box-shadow:0 15px 35px rgba(0,0,0,.3)}.n1{top:1%;left:44%}.n2{right:1%;top:31%}.n3{right:10%;bottom:10%}.n4{left:10%;bottom:10%}.n5{left:1%;top:31%}.n6{left:43%;bottom:0}.node.gold{color:#201401;background:linear-gradient(145deg,#f4dc96,#aa7826);font-weight:900}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinr{to{transform:rotate(-360deg)}}
+.manifesto{padding:16px 0 72px}.manifesto-card{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:28px 30px;border:1px solid rgba(255,255,255,.08);border-left:4px solid var(--gold);border-radius:22px;background:linear-gradient(135deg,rgba(241,207,120,.1),rgba(5,20,34,.82));box-shadow:0 22px 70px rgba(0,0,0,.28)}.manifesto h2{margin:0;font-size:clamp(27px,4vw,48px);line-height:1.15}.manifesto p{max-width:780px;margin:12px 0 0;color:#aebdcb;line-height:1.8}.manifesto-code{color:var(--gold);font-size:clamp(44px,7vw,86px);font-weight:200;letter-spacing:-.06em}
+.section{padding:74px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:28px}.section-head small{display:block;color:var(--gold);font-size:10px;letter-spacing:.22em}.section-head h2{margin:12px 0 0;font-size:clamp(34px,5vw,64px);line-height:1.05;letter-spacing:-.035em}.section-head p{max-width:590px;margin:0;color:var(--muted);line-height:1.75}
+.sector-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}.sector{position:relative;overflow:hidden;min-height:330px;padding:28px;border:1px solid rgba(255,255,255,.075);border-top-color:rgba(241,207,120,.28);border-radius:24px;background:linear-gradient(150deg,rgba(12,35,56,.86),rgba(3,15,26,.92));box-shadow:0 20px 55px rgba(0,0,0,.25);transition:.25s}.sector:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;right:-80px;bottom:-85px;background:radial-gradient(circle,rgba(102,215,255,.12),transparent 68%)}.sector:hover{transform:translateY(-5px);border-color:rgba(241,207,120,.4)}.sector.wide{grid-column:span 7}.sector.narrow{grid-column:span 5}.sector.half{grid-column:span 6}.sector-index{display:inline-flex;align-items:center;gap:9px;color:var(--gold);font-size:10px;letter-spacing:.18em}.sector-index:after{content:"";width:42px;height:1px;background:var(--line)}.sector h3{margin:58px 0 12px;font-size:clamp(27px,3vw,41px);line-height:1.1}.sector p{max-width:720px;margin:0;color:#aebfcd;font-size:15px;line-height:1.8}.sector ul{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:9px}.sector li{display:flex;align-items:flex-start;gap:9px;color:#d2dce5;font-size:13px;line-height:1.55}.sector li:before{content:"◆";color:var(--gold);font-size:8px;margin-top:5px}.sector-badge{position:absolute;top:24px;right:24px;color:rgba(255,255,255,.07);font-size:58px;font-weight:900;letter-spacing:-.08em}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;border:1px solid rgba(255,255,255,.075);border-radius:24px;overflow:hidden;background:rgba(2,12,21,.55)}.flow-step{position:relative;min-height:155px;padding:24px 18px;border-right:1px solid rgba(255,255,255,.065)}.flow-step:last-child{border-right:0}.flow-step b{display:block;color:var(--gold);font-size:10px;letter-spacing:.14em}.flow-step h3{margin:28px 0 8px;font-size:20px}.flow-step p{margin:0;color:#8fa2b5;font-size:12px;line-height:1.65}.flow-step:after{content:"→";position:absolute;right:-9px;top:50%;z-index:2;transform:translateY(-50%);color:var(--gold);font-size:18px}.flow-step:last-child:after{display:none}
+.foundation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.foundation{padding:25px;border:1px solid rgba(255,255,255,.075);border-top-color:rgba(102,215,255,.2);border-radius:20px;background:rgba(255,255,255,.03)}.foundation b{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:linear-gradient(145deg,rgba(241,207,120,.24),rgba(102,215,255,.09));color:var(--gold)}.foundation h3{margin:22px 0 9px;font-size:21px}.foundation p{margin:0;color:#93a7ba;font-size:13px;line-height:1.75}
+.roadmap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.phase{padding:28px;border:1px solid rgba(255,255,255,.08);border-radius:22px;background:linear-gradient(150deg,rgba(12,35,55,.78),rgba(4,16,28,.9))}.phase small{color:var(--gold);letter-spacing:.16em}.phase h3{margin:38px 0 10px;font-size:25px}.phase p{margin:0;color:#9db0c2;line-height:1.75;font-size:14px}
+.portal{padding:75px 0 36px}.portal-card{display:grid;grid-template-columns:1fr auto;gap:25px;align-items:center;padding:clamp(26px,4vw,48px);border:1px solid rgba(241,207,120,.28);border-radius:28px;background:radial-gradient(circle at 85% 20%,rgba(241,207,120,.13),transparent 30%),linear-gradient(145deg,rgba(12,38,61,.9),rgba(3,15,26,.96));box-shadow:var(--shadow)}.portal h2{margin:0;font-size:clamp(34px,5vw,68px);line-height:1.05}.portal p{max-width:760px;margin:16px 0 0;color:#aabcca;line-height:1.8}.portal-actions{display:grid;gap:10px;min-width:240px}.portal-actions a{display:flex;align-items:center;justify-content:space-between;gap:15px;min-height:54px;padding:14px 16px;border:1px solid rgba(255,255,255,.08);border-radius:15px;background:rgba(255,255,255,.04);color:#d3dde6;font-size:13px}.portal-actions a.primary{border-color:rgba(241,207,120,.5);background:linear-gradient(135deg,#f2d88e,#a97a2c);color:#07111a;font-weight:900}.portal-actions b{color:var(--gold)}.portal-actions .primary b{color:#07111a}
+.notice{margin-top:18px;padding:18px 20px;border:1px solid rgba(255,182,104,.22);border-left:4px solid #ffb768;border-radius:16px;background:rgba(255,183,104,.055);color:#aebdca;font-size:12px;line-height:1.75}
+.footer{padding:34px 0 48px;color:#71869b;font-size:11px;letter-spacing:.06em}.footer-line{height:1px;margin-bottom:22px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
+.translate-toast{position:fixed;right:18px;bottom:18px;z-index:90;display:none;max-width:min(360px,calc(100% - 36px));padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:rgba(3,15,26,.95);backdrop-filter:blur(18px);box-shadow:var(--shadow);color:#d8e2ec;font-size:13px}.translate-toast.show{display:block}.translate-toast.error{border-color:rgba(255,153,95,.45);color:#ffd0ad}.spinner{display:inline-block;width:13px;height:13px;margin-right:8px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px}
+@media(max-width:980px){
+  .hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding:58px 0 40px;gap:26px}.eyebrow{justify-content:center}.hero-tags,.cta-row{justify-content:center}.core-visual{order:-1;width:min(360px,78vw)}.manifesto-card,.portal-card{grid-template-columns:1fr}.manifesto-code{display:none}.sector.wide,.sector.narrow,.sector.half{grid-column:span 12}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.flow-step{border-bottom:1px solid rgba(255,255,255,.065)}.flow-step:nth-child(2n){border-right:0}.flow-step:after{display:none}.foundation-grid,.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.portal-actions{min-width:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .topbar{width:calc(100% - 14px);padding:8px 8px 8px 10px}.brand-mark{width:38px;height:38px}.brand-copy strong{font-size:10px}.brand-copy small,.home-link span{display:none}.home-link{padding:10px}.language-select{max-width:112px;font-size:12px}.hero{padding-top:42px}.hero h1{font-size:44px}.hero h1 em{font-size:.3em;letter-spacing:.12em}.hero p{font-size:15px;line-height:1.72}.core-visual{width:250px}.core{width:126px;height:126px}.core b{font-size:42px}.node{width:44px;height:44px;font-size:7px}.section{padding:52px 0}.section-head{align-items:flex-start;flex-direction:column}.sector{min-height:auto;padding:22px}.sector h3{margin-top:48px;font-size:30px}.sector-badge{font-size:42px}.flow{grid-template-columns:1fr}.flow-step{border-right:0}.foundation-grid,.roadmap,.portal-actions{grid-template-columns:1fr}.portal{padding-top:48px}
+}
+@media(orientation:landscape) and (max-height:620px) and (max-width:1020px){
+  .topbar{position:relative}.hero{grid-template-columns:1.2fr .8fr;text-align:left;padding:30px 0 24px}.core-visual{order:initial;width:250px}.eyebrow,.hero-tags,.cta-row{justify-content:flex-start}.hero h1{font-size:48px}.hero p{font-size:13px}body[dir="rtl"] .hero{text-align:right}body[dir="rtl"] .eyebrow,body[dir="rtl"] .hero-tags,body[dir="rtl"] .cta-row{justify-content:flex-end}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}.ring,.spinner{animation:none!important}}
+
+/* 集团页直达所有业务页面 */
+.directory{padding:76px 0 22px}.directory-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.directory-link{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:68px;padding:15px 17px;border:1px solid rgba(255,255,255,.075);border-top-color:rgba(241,207,120,.2);border-radius:16px;background:rgba(255,255,255,.035);color:#c3d0dc;transition:.22s}.directory-link:hover{transform:translateY(-3px);border-color:rgba(241,207,120,.42);background:rgba(241,207,120,.07);color:#fff}.directory-link b{color:var(--gold)}.directory-link.media{border-color:rgba(102,215,255,.3);color:#dcf8ff}.directory-link.current{border-color:var(--gold);background:linear-gradient(135deg,#f4dc96,#aa7826);color:#07111a;font-weight:900}.directory-link.current b{color:#07111a}
+@media(max-width:980px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.directory{padding-top:52px}.directory-grid{grid-template-columns:1fr}.directory-link{min-height:60px}}
+
+</style>
+<link rel="stylesheet" href="https://xy6888.cfd/static/business/business-common.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/cloud-player.css?v=20260611-v13"><link rel="stylesheet" href="https://xy6888.cfd/static/business/layout-fixes.css?v=20260611-v13">
+<script>
+/* AxureShow static-demo path bridge */
+(function(){
+  "use strict";
+  var LIVE_ORIGIN = "https://xy6888.cfd";
+  function rewrite(value){
+    if(!value || typeof value !== "string") return value;
+    if(/^\/(?:static|PgGameImage|uploads?|upload|media|poster-assets)\//i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    if(/^\/mobile\/service(?:[/?#]|$)/i.test(value)){
+      return LIVE_ORIGIN + value;
+    }
+    return value;
+  }
+  function scan(root){
+    if(!root || !root.querySelectorAll) return;
+    var nodes = root.querySelectorAll("[src],[href],[poster]");
+    nodes.forEach(function(el){
+      ["src","href","poster"].forEach(function(attr){
+        var value = el.getAttribute && el.getAttribute(attr);
+        var next = rewrite(value);
+        if(next && next !== value) el.setAttribute(attr,next);
+      });
+    });
+  }
+  document.addEventListener("DOMContentLoaded",function(){
+    scan(document);
+    new MutationObserver(function(records){
+      records.forEach(function(record){
+        if(record.type === "attributes") scan(record.target.parentNode || document);
+        record.addedNodes && record.addedNodes.forEach(function(node){
+          if(node.nodeType === 1){ scan(node); }
+        });
+      });
+    }).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:["src","href","poster"]});
+  });
+})();
+</script>
+
+</head>
+<body data-page="group-business">
+<div class="progress"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="noise"></div>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">G</span><span class="brand-copy"><strong>GLOBAL FUN GROUP</strong><small>INDUSTRY · CULTURE · TECHNOLOGY</small></span></a>
+  <div class="top-actions"><a class="home-link investment-entry" href="investment.html"><b>◇</b><span data-i18n>投资演示</span></a><a class="home-link posters-entry" href="posters.html"><b>▦</b><span data-i18n>素材库</span></a>
+    <a class="home-link" href="group.html"><b>◆</b><span data-i18n>集团官网</span></a>
+    <a class="home-link" href="../index.html" target="_blank" rel="noopener"><b>↗</b><span data-i18n>传媒工具</span></a>
+    <a class="home-link" href="index.html"><b>→</b><span data-i18n>业务说明中心</span></a>
+    <div class="language-box"><span class="globe">◎</span><select id="languageSelect" class="language-select" aria-label="Language"></select></div>
+  </div>
+</header>
+<main>
+<section class="hero shell">
+  <div>
+    <span class="eyebrow">GLOBAL INDUSTRIAL ECOSYSTEM</span>
+    <h1 data-i18n>集团官网<em>实体为根 · 文化为势 · 技术为核 · 流通为翼</em></h1>
+    <p data-i18n>本页面即集团官方网站与集团主入口。以数字娱乐为流量入口，以文化传媒与 AI 内容为品牌引擎，以技术开发为系统底座，联动地产、金融科技与综合商城，构建面向全球市场的多产业协同生态。</p>
+    <div class="hero-tags"><span data-i18n>数字娱乐</span><span data-i18n>文化传媒</span><span data-i18n>地产运营</span><span data-i18n>技术开发</span><span data-i18n>金融科技</span><span data-i18n>综合商城</span></div>
+    <div class="cta-row"><a class="cta primary" href="#sectors"><span data-i18n>查看六大产业</span><b>↓</b></a><a class="cta secondary" href="../index.html" target="_blank" rel="noopener"><span data-i18n>音乐数字人项目</span><b>↗</b></a></div>
+  </div>
+  <div class="core-visual" aria-hidden="true"><div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div><div class="core"><b>G</b><small>GROUP CORE</small></div><span class="node n1 gold">娱乐</span><span class="node n2">传媒</span><span class="node n3">地产</span><span class="node n4">科技</span><span class="node n5">金融</span><span class="node n6">商城</span></div>
+</section>
+<section class="manifesto shell">
+  <div class="manifesto-card"><div><h2 data-i18n>不是单一项目，而是一套可持续扩展的集团级商业系统。</h2><p data-i18n>流量、内容、技术、交易与实体产业不再彼此割裂；每个板块既可独立经营，又能在统一品牌、用户、技术和渠道体系中相互赋能。</p></div><div class="manifesto-code">6×1</div></div>
+</section>
+<section id="sectors" class="section shell">
+  <div class="section-head"><div><small>01 · SIX BUSINESS SECTORS</small><h2 data-i18n>六大核心产业板块</h2></div><p data-i18n>以统一用户体系、内容体系、技术系统与全球渠道为连接层，形成多板块协同增长。</p></div>
+  <div class="sector-grid">
+    <article class="sector wide"><span class="sector-badge">01</span><span class="sector-index">DIGITAL ENTERTAINMENT</span><h3 data-i18n>数字娱乐与娱乐城平台</h3><p data-i18n>承担集团流量入口、用户运营与高频互动功能，覆盖线上娱乐、会员成长、活动运营、客户服务及多场景内容体验。</p><ul><li data-i18n>统一会员、VIP、任务、活动与服务体系</li><li data-i18n>多终端娱乐场景与全球化用户运营</li><li data-i18n>以合规、风控、技术稳定与客户体验为底线</li></ul></article>
+    <article class="sector narrow"><span class="sector-badge">02</span><span class="sector-index">CULTURE · MEDIA · IP</span><h3 data-i18n>文化传媒与 AI 文娱 IP</h3><p data-i18n>以原创音乐、数字人、短视频、品牌内容与 IP 联合合作为核心，为集团及外部合作伙伴提供持续的流量内容与品牌资产。</p><ul><li data-i18n>原创音乐、数字人、短视频与品牌短剧</li><li data-i18n>内容制作、艺人合作、版权与多平台发行</li><li data-i18n>为实体、商城及合作项目提供引流能力</li></ul></article>
+    <article class="sector half"><span class="sector-badge">03</span><span class="sector-index">PROPERTY · HOSPITALITY</span><h3 data-i18n>地产、酒店与文旅运营</h3><p data-i18n>围绕商业地产、度假酒店、文旅空间与会员生活场景，构建可体验、可运营、可连接品牌与用户的实体产业载体。</p><ul><li data-i18n>商业空间、度假酒店与文旅项目协同</li><li data-i18n>会员权益、品牌活动与线下体验融合</li><li data-i18n>项目合作以实际权属、合同和当地法规为准</li></ul></article>
+    <article class="sector half"><span class="sector-badge">04</span><span class="sector-index">TECHNOLOGY · AI · DATA</span><h3 data-i18n>技术开发与数字基础设施</h3><p data-i18n>建设支撑集团业务的技术中台，包括网站、APP、AI 内容引擎、数据系统、自动化运营工具及跨业务连接能力。</p><ul><li data-i18n>平台架构、应用开发与多端体验</li><li data-i18n>AI 音乐、数字人、内容量产与自动化</li><li data-i18n>数据、权限、风控与运营管理系统</li></ul></article>
+    <article class="sector narrow"><span class="sector-badge">05</span><span class="sector-index">FINTECH · CAPITAL SERVICES</span><h3 data-i18n>金融科技与资产协同</h3><p data-i18n>围绕支付连接、结算效率、数字化资产管理、项目合作与产业资本服务，提升集团多业务之间的资金与资源协同能力。</p><ul><li data-i18n>支付、结算与跨业务数据连接</li><li data-i18n>产业项目合作、资源撮合与资本服务</li><li data-i18n>涉及金融业务时必须依照牌照与属地法规开展</li></ul></article>
+    <article class="sector wide"><span class="sector-badge">06</span><span class="sector-index">COMMERCE · SUPPLY CHAIN</span><h3 data-i18n>综合商城与全球供应链</h3><p data-i18n>承接娱乐流量、传媒内容和会员体系的商业转化，覆盖品牌商品、数字服务、跨境供应链、会员消费与合作伙伴渠道。</p><ul><li data-i18n>综合商城、品牌专区与会员消费场景</li><li data-i18n>数字产品、实体商品与服务权益并行</li><li data-i18n>内容种草、流量转化、复购与供应链协同</li></ul></article>
+  </div>
+</section>
+<section class="section shell">
+  <div class="section-head"><div><small>02 · GROUP GROWTH ENGINE</small><h2 data-i18n>集团级增长闭环</h2></div><p data-i18n>六个板块不是简单并列，而是通过统一底座形成持续循环。</p></div>
+  <div class="flow">
+    <div class="flow-step"><b>STEP 01</b><h3 data-i18n>内容</h3><p data-i18n>音乐、数字人、短视频与 IP 持续制造注意力。</p></div>
+    <div class="flow-step"><b>STEP 02</b><h3 data-i18n>流量</h3><p data-i18n>娱乐与媒体渠道沉淀全球用户和品牌触达。</p></div>
+    <div class="flow-step"><b>STEP 03</b><h3 data-i18n>技术</h3><p data-i18n>平台、数据与 AI 系统提升规模化运营效率。</p></div>
+    <div class="flow-step"><b>STEP 04</b><h3 data-i18n>交易</h3><p data-i18n>商城、服务与合作项目完成商业转化。</p></div>
+    <div class="flow-step"><b>STEP 05</b><h3 data-i18n>产业</h3><p data-i18n>地产、文旅与实体项目承接长期价值。</p></div>
+    <div class="flow-step"><b>STEP 06</b><h3 data-i18n>再增长</h3><p data-i18n>用户、现金流、品牌与资源反哺内容和技术。</p></div>
+  </div>
+</section>
+<section class="section shell">
+  <div class="section-head"><div><small>03 · UNIFIED FOUNDATION</small><h2 data-i18n>一个集团，三层统一底座</h2></div><p data-i18n>所有业务共享品牌、系统与合作网络，避免重复建设，强化集团整体竞争力。</p></div>
+  <div class="foundation-grid">
+    <article class="foundation"><b>01</b><h3 data-i18n>统一品牌与内容中枢</h3><p data-i18n>集团品牌、文化 IP、音乐、数字人和短视频内容统一规划，为所有业务提供传播与信任基础。</p></article>
+    <article class="foundation"><b>02</b><h3 data-i18n>统一技术与用户中台</h3><p data-i18n>统一账户、权限、数据、营销与运营工具，支持业务快速复制、全球部署和多端协同。</p></article>
+    <article class="foundation"><b>03</b><h3 data-i18n>统一合作与资源网络</h3><p data-i18n>连接品牌、渠道、商家、创作者、技术团队与产业项目，形成可持续扩展的合作生态。</p></article>
+  </div>
+</section>
+<section class="section shell">
+  <div class="section-head"><div><small>04 · STRATEGIC ROADMAP</small><h2 data-i18n>集团发展路径</h2></div><p data-i18n>先打牢用户、内容和技术，再放大商业与实体产业协同。</p></div>
+  <div class="roadmap">
+    <article class="phase"><small>PHASE 01</small><h3 data-i18n>平台整合</h3><p data-i18n>统一娱乐平台、业务说明、会员、商城和内容入口，建立清晰的集团级品牌认知。</p></article>
+    <article class="phase"><small>PHASE 02</small><h3 data-i18n>流量产业化</h3><p data-i18n>以音乐数字人和文化传媒内容持续为集团项目、合作商家和品牌提供精准流量。</p></article>
+    <article class="phase"><small>PHASE 03</small><h3 data-i18n>全球生态扩张</h3><p data-i18n>推动技术、商城、文旅地产与产业合作跨区域落地，形成多主体、多板块协同网络。</p></article>
+  </div>
+</section>
+<section class="directory shell"><div class="section-head"><div><small>05 · DIRECT NAVIGATION</small><h2 data-i18n>集团官网直达导航</h2></div><p data-i18n>集团官网、传媒工具与全部产品业务页面相互连通，一键进入。</p></div><nav class="directory-grid"><a class="directory-link current" href="group.html"><span data-i18n>集团官网</span><b>◆</b></a><a class="directory-link media" href="../index.html" target="_blank" rel="noopener"><span data-i18n>传媒工具</span><b>↗</b></a><a class="directory-link" href="index.html"><span data-i18n>业务说明中心</span><b>→</b></a><a class="directory-link" href="terms.html"><span data-i18n>条款与隐私</span><b>→</b></a><a class="directory-link" href="password.html"><span data-i18n>忘记密码</span><b>→</b></a><a class="directory-link" href="video.html"><span data-i18n>宣传视频</span><b>→</b></a><a class="directory-link" href="play.html"><span data-i18n>播放／注册流程</span><b>→</b></a><a class="directory-link" href="promotion.html"><span data-i18n>限定优惠</span><b>→</b></a><a class="directory-link" href="vip.html"><span data-i18n>VIP 特权体系</span><b>→</b></a><a class="directory-link" href="vip9.html"><span data-i18n>VIP9 政商资源</span><b>→</b></a><a class="directory-link" href="pwa.html"><span data-i18n>PWA 登录教学</span><b>→</b></a><a class="directory-link" href="usdt.html"><span data-i18n>USDT 存款教学</span><b>→</b></a><a class="directory-link" href="withdrawal.html"><span data-i18n>取款常见问题</span><b>→</b></a><a class="directory-link" href="lord.html"><span data-i18n>领主排行榜</span><b>→</b></a><a class="directory-link" href="mansion.html"><span data-i18n>豪宅代理计划</span><b>→</b></a><a class="directory-link" href="resource.html"><span data-i18n>政商资源赋能</span><b>→</b></a><a class="directory-link" href="agent.html"><span data-i18n>代理优势</span><b>→</b></a><a class="directory-link" href="investment.html"><span data-i18n>产业投资合作演示</span><b>→</b></a><a class="directory-link" href="posters.html"><span data-i18n>官方宣传素材库</span><b>→</b></a></nav></section>
+<section class="portal shell">
+  <div class="portal-card"><div><h2 data-i18n>从单一娱乐城，升级为多产业数字生态集团。</h2><p data-i18n>用娱乐聚集用户，用文化塑造品牌，用技术扩大效率，用商城完成交易，用地产承载实体价值，用金融科技连接产业资源。</p></div><div class="portal-actions"><a class="primary" href="index.html"><span data-i18n>进入产品与业务说明中心</span><b>→</b></a><a href="../index.html" target="_blank" rel="noopener"><span data-i18n>查看音乐数字人业务</span><b>↗</b></a><a href="index.html"><span data-i18n>查看全部业务说明</span><b>→</b></a></div></div>
+  <div class="notice" data-i18n>重要说明：本页面为集团业务架构与战略方向展示。娱乐、金融科技、支付、地产、商城及投资合作等业务，应由具备相应资质的主体按照目标国家或地区法律、牌照、合同及实际经营条件开展；页面不构成收益承诺、投资建议或公开募集。</div>
+</section>
+</main>
+<footer class="footer shell"><div class="footer-line"></div><p>GLOBAL FUN GROUP · INDUSTRY × CULTURE × TECHNOLOGY</p></footer>
+<div id="translateToast" class="translate-toast"></div>
+
+<script src="https://xy6888.cfd/static/business/business-common.js?v=20260611-v13"></script><script src="https://xy6888.cfd/static/business/cloud-player.js?v=20260611-v13"></script></body>
+</html>
